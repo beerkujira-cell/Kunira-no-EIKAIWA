@@ -65,11 +65,7 @@
       gap: 8px;
     }
 
-    .header-badges {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .header-badges { display: flex; gap: 6px; align-items: center; }
 
     .streak-badge {
       font-size: 0.74rem;
@@ -81,7 +77,6 @@
     }
 
     main { flex: 1; padding: 14px; }
-
     .view { display: none; animation: fadeIn 0.18s ease; }
     .view.active { display: block; }
 
@@ -132,7 +127,6 @@
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
     .btn-sm { padding: 8px 12px; font-size: 0.82rem; width: auto; border-radius: 10px; }
 
-    /* Progress / Sync Banner */
     .sync-card {
       background: linear-gradient(135deg, #eff6ff, #f0fdfa);
       border: 1.5px solid #bfdbfe;
@@ -154,14 +148,7 @@
       transition: width 0.25s ease;
     }
 
-    /* Home Menu */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     .mode-card {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -170,7 +157,6 @@
       text-align: center;
       cursor: pointer;
     }
-
     .mode-card:active { transform: scale(0.97); }
     .mode-card.conv { border-color: #bfdbfe; background: linear-gradient(180deg, #eff6ff 0%, #fff 100%); }
     .mode-card.vocab { border-color: #99f6e4; background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%); }
@@ -201,7 +187,6 @@
       flex-shrink: 0;
     }
 
-    /* Pills & Inputs */
     .pill-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
     .pill {
       padding: 7px 12px;
@@ -228,7 +213,6 @@
     }
     select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
-    /* Quiz UI */
     .quiz-meta {
       display: flex;
       justify-content: space-between;
@@ -252,7 +236,6 @@
 
     .ja-prompt { font-size: 1.12rem; font-weight: 700; margin: 8px 0 12px; line-height: 1.45; }
 
-    /* Lv1 */
     .sentence-box {
       background: #f1f5f9;
       border-radius: 12px;
@@ -299,7 +282,6 @@
     .choice-btn.correct-pick { background: var(--success-bg); border-color: var(--success); color: var(--success); }
     .choice-btn.wrong-pick { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
 
-    /* Lv2 */
     .answer-tray {
       min-height: 62px;
       background: #f1f5f9;
@@ -326,7 +308,6 @@
     .word-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
     .word-chip.dimmed { opacity: 0.25; pointer-events: none; }
 
-    /* Lv3 */
     .voice-row { display: flex; gap: 8px; margin: 10px 0; }
     .mic-btn { background: var(--accent-light); color: var(--accent); border: 1.5px solid var(--accent); }
     .mic-btn.listening { background: var(--danger); color: #fff; border-color: var(--danger); animation: pulse 1.2s infinite; }
@@ -345,7 +326,6 @@
       margin-top: 8px;
     }
 
-    /* Feedback */
     .feedback-box { border-radius: 12px; padding: 13px; margin-top: 12px; display: none; }
     .feedback-box.show { display: block; }
     .feedback-box.correct { background: var(--success-bg); border: 1px solid #86efac; color: #14532d; }
@@ -360,7 +340,6 @@
       gap: 8px;
     }
 
-    /* Vocab List */
     .vocab-item {
       display: flex;
       justify-content: space-between;
@@ -402,7 +381,6 @@
       color: var(--muted);
     }
 
-    /* Manage */
     .form-group { margin-bottom: 11px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
     .word-count-msg { font-size: 0.76rem; margin-top: 4px; color: var(--muted); }
@@ -417,7 +395,6 @@
     }
     .manage-item:last-child { border-bottom: none; }
 
-    /* Bottom Nav */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -514,8 +491,8 @@
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
             <select id="convSourceMode" onchange="loadNextConvQuestion()">
               <option value="mix">出題: ミックス（定番＋単語連動）</option>
-              <option value="vocab">出題: 3000語+単語連動のみ</option>
               <option value="fixed">出題: 定番＆追加問題のみ</option>
+              <option value="vocab">出題: 単語連動のみ</option>
             </select>
             <select id="convVocabRank" onchange="loadNextConvQuestion()">
               <option value="all">単語範囲: 全レベル</option>
@@ -597,7 +574,6 @@
           <button class="pill accent" id="vocabTabList" onclick="setVocabMode('list')">📖 単語検索・一覧</button>
         </div>
 
-        <!-- Vocab Quiz -->
         <div id="vocabQuizArea" class="card">
           <div style="margin-bottom:10px;">
             <select id="vocabRankFilter" onchange="loadNextVocabQuiz()">
@@ -627,7 +603,6 @@
           </div>
         </div>
 
-        <!-- Vocab List -->
         <div id="vocabListArea" class="card" style="display:none;">
           <div style="display:flex; gap:8px; margin-bottom:10px;">
             <input type="text" id="vocabSearchInput" placeholder="英語または日本語で検索..." oninput="vocabPage=1; renderVocabList()" />
@@ -715,52 +690,76 @@
 
   <script>
     // ==========================================
-    // 1. 初期ビルトイン英単語（即座に動く最小セット）
+    // 1. 初期単語・厳選された自然な定番会話フレーズ（35問・すべて10語以内）
     // ==========================================
     const SEED_WORDS = [
-      { word: "accept", pos: "動詞", meaning: "受け入れる", fullMeaning: "受け入れる、承諾する", rank: 1 },
-      { word: "ignore", pos: "動詞", meaning: "無視する", fullMeaning: "無視する、知らん顔をする", rank: 1 },
-      { word: "trust", pos: "動詞", meaning: "信頼する", fullMeaning: "信頼する、信用する", rank: 1 },
-      { word: "avoid", pos: "動詞", meaning: "避ける", fullMeaning: "避ける、回避する", rank: 1 },
-      { word: "improve", pos: "動詞", meaning: "向上させる", fullMeaning: "向上させる、改善する", rank: 1 },
-      { word: "refuse", pos: "動詞", meaning: "断る", fullMeaning: "断る、拒否する", rank: 1 },
-      { word: "achieve", pos: "動詞", meaning: "達成する", fullMeaning: "達成する、成し遂げる", rank: 1 },
-      { word: "cancel", pos: "動詞", meaning: "中止する", fullMeaning: "キャンセルする、中止する", rank: 1 },
-      { word: "succeed", pos: "動詞", meaning: "成功する", fullMeaning: "成功する、うまくいく", rank: 1 },
-      { word: "prepare", pos: "動詞", meaning: "準備する", fullMeaning: "準備する、用意する", rank: 1 },
-      { word: "fail", pos: "動詞", meaning: "失敗する", fullMeaning: "失敗する、落ちる", rank: 1 },
-      { word: "focus", pos: "動詞", meaning: "集中する", fullMeaning: "集中する、焦点を合わせる", rank: 1 },
-      { word: "hesitate", pos: "動詞", meaning: "ためらう", fullMeaning: "ためらう、躊躇する", rank: 2 },
-      { word: "complain", pos: "動詞", meaning: "不満を言う", fullMeaning: "不満を言う、文句を言う", rank: 2 },
-      { word: "regret", pos: "動詞", meaning: "後悔する", fullMeaning: "後悔する、残念に思う", rank: 2 },
-      { word: "solve", pos: "動詞", meaning: "解決する", fullMeaning: "解決する、解く", rank: 1 },
-      { word: "cooperate", pos: "動詞", meaning: "協力する", fullMeaning: "協力する、協調する", rank: 2 },
-      { word: "important", pos: "形容詞", meaning: "重要な", fullMeaning: "重要な、大切な", rank: 1 },
-      { word: "difficult", pos: "形容詞", meaning: "難しい", fullMeaning: "難しい、困難な", rank: 1 },
-      { word: "risky", pos: "形容詞", meaning: "危険な", fullMeaning: "危険な、リスクのある", rank: 2 }
+      { word: "accept", pos: "動詞", meaning: "受け入れる", fullMeaning: "受け入れる、承諾する", rank: 1, convReady: true, canTakeIt: true },
+      { word: "ignore", pos: "動詞", meaning: "無視する", fullMeaning: "無視する、知らん顔をする", rank: 1, convReady: true, canTakeIt: true },
+      { word: "trust", pos: "動詞", meaning: "信頼する", fullMeaning: "信頼する、信用する", rank: 1, convReady: true, canTakeIt: true },
+      { word: "avoid", pos: "動詞", meaning: "避ける", fullMeaning: "避ける、回避する", rank: 1, convReady: true, canTakeIt: true },
+      { word: "improve", pos: "動詞", meaning: "向上させる", fullMeaning: "向上させる、改善する", rank: 1, convReady: true, canTakeIt: true },
+      { word: "refuse", pos: "動詞", meaning: "断る", fullMeaning: "断る、拒否する", rank: 1, convReady: true, canTakeIt: true },
+      { word: "achieve", pos: "動詞", meaning: "達成する", fullMeaning: "達成する、成し遂げる", rank: 1, convReady: true, canTakeIt: true },
+      { word: "cancel", pos: "動詞", meaning: "中止する", fullMeaning: "キャンセルする、中止する", rank: 1, convReady: true, canTakeIt: true },
+      { word: "succeed", pos: "動詞", meaning: "成功する", fullMeaning: "成功する、うまくいく", rank: 1, convReady: false, canTakeIt: false },
+      { word: "prepare", pos: "動詞", meaning: "準備する", fullMeaning: "準備する、用意する", rank: 1, convReady: true, canTakeIt: true },
+      { word: "fail", pos: "動詞", meaning: "失敗する", fullMeaning: "失敗する、落ちる", rank: 1, convReady: false, canTakeIt: false },
+      { word: "focus", pos: "動詞", meaning: "集中する", fullMeaning: "集中する、焦点を合わせる", rank: 1, convReady: false, canTakeIt: false },
+      { word: "hesitate", pos: "動詞", meaning: "ためらう", fullMeaning: "ためらう、躊躇する", rank: 2, convReady: false, canTakeIt: false },
+      { word: "complain", pos: "動詞", meaning: "不満を言う", fullMeaning: "不満を言う、文句を言う", rank: 2, convReady: false, canTakeIt: false },
+      { word: "regret", pos: "動詞", meaning: "後悔する", fullMeaning: "後悔する、残念に思う", rank: 2, convReady: true, canTakeIt: true },
+      { word: "solve", pos: "動詞", meaning: "解決する", fullMeaning: "解決する、解く", rank: 1, convReady: true, canTakeIt: true },
+      { word: "cooperate", pos: "動詞", meaning: "協力する", fullMeaning: "協力する、協調する", rank: 2, convReady: false, canTakeIt: false },
+      { word: "important", pos: "形容詞", meaning: "重要な", fullMeaning: "重要な、大切な", rank: 1, convReady: true, canTakeIt: false },
+      { word: "difficult", pos: "形容詞", meaning: "難しい", fullMeaning: "難しい、困難な", rank: 1, convReady: true, canTakeIt: false },
+      { word: "risky", pos: "形容詞", meaning: "危険な", fullMeaning: "危険な、リスクのある", rank: 2, convReady: true, canTakeIt: false }
     ];
 
     const DEFAULT_CONVERSATIONS = [
+      // 1. 私はAします・しません
       { id: 1, pattern: 1, ja: "私はあなたの親切な申し出を受け入れます。", en: "I accept your kind offer.", blanks: ["accept"] },
       { id: 2, pattern: 1, ja: "私は重要なルールを無視しません。", en: "I don't ignore important rules.", blanks: ["ignore", "important"] },
       { id: 3, pattern: 1, ja: "私はいつも親友を信頼しています。", en: "I always trust my best friend.", blanks: ["trust"] },
       { id: 4, pattern: 1, ja: "私は難しい仕事を避けません。", en: "I don't avoid difficult tasks.", blanks: ["avoid", "difficult"] },
-      { id: 5, pattern: 2, ja: "彼女は英語のスキルを向上させました。", en: "She improved her English skills.", blanks: ["improved"] },
-      { id: 6, pattern: 2, ja: "彼はその招待を断りませんでした。", en: "He didn't refuse the invitation.", blanks: ["refuse"] },
-      { id: 7, pattern: 2, ja: "彼らは大きな目標を達成しました。", en: "They achieved their big goal.", blanks: ["achieved"] },
-      { id: 8, pattern: 2, ja: "トムは旅行をキャンセルしませんでした。", en: "Tom didn't cancel his trip.", blanks: ["cancel"] },
-      { id: 9, pattern: 3, ja: "彼は一生懸命練習したので、成功しました。", en: "He practiced hard, so he succeeded.", blanks: ["so", "succeeded"] },
-      { id: 10, pattern: 3, ja: "彼女は準備しなかったので、失敗しました。", en: "She didn't prepare, so she failed.", blanks: ["prepare", "failed"] },
-      { id: 11, pattern: 3, ja: "私がよく集中したので、勝ちました。", en: "I focused well, so I won.", blanks: ["focused"] },
-      { id: 12, pattern: 3, ja: "彼は急がなかったので、それを逃しました。", en: "He didn't hurry, so he missed it.", blanks: ["hurry", "missed"] },
-      { id: 13, pattern: 4, ja: "彼がためらったのは、それが危険だったからだと思います。", en: "Maybe he hesitated because it was risky.", blanks: ["hesitated", "risky"] },
-      { id: 14, pattern: 4, ja: "彼女が不満を言ったのは、疲れていたからだと思います。", en: "I guess she complained because she was tired.", blanks: ["complained", "because"] },
-      { id: 15, pattern: 4, ja: "彼らが早く帰ったのは、雨が降ったからだと思います。", en: "Maybe they left early because it rained.", blanks: ["Maybe", "because"] },
-      { id: 16, pattern: 4, ja: "彼がそれを後悔したのは、失敗したからだと思います。", en: "I guess he regretted it because he failed.", blanks: ["regretted", "failed"] },
-      { id: 17, pattern: 5, ja: "私は、彼が成功したのは一生懸命働いたからだと思います。", en: "I think he succeeded because he worked hard.", blanks: ["think", "succeeded"] },
-      { id: 18, pattern: 5, ja: "私は、彼女が断ったのは忙しかったからだと思います。", en: "I think she refused because she was busy.", blanks: ["refused", "because"] },
-      { id: 19, pattern: 5, ja: "私は、彼らが彼を信頼したのは彼が助けたからだと思います。", en: "I think they trusted him because he helped.", blanks: ["trusted"] },
-      { id: 20, pattern: 5, ja: "私は、私たちが解決できたのは協力したからだと思います。", en: "I think we solved it because we cooperated.", blanks: ["solved", "cooperated"] }
+      { id: 5, pattern: 1, ja: "私は毎日英語を練習します。", en: "I practice English every day.", blanks: ["practice"] },
+      { id: 6, pattern: 1, ja: "私は自分の健康に気をつけます。", en: "I take care of my health.", blanks: ["care", "health"] },
+      { id: 7, pattern: 1, ja: "私は嘘をつきません。", en: "I don't tell a lie.", blanks: ["tell", "lie"] },
+
+      // 2. AはBしました・しませんでした
+      { id: 8, pattern: 2, ja: "彼女は英語のスキルを向上させました。", en: "She improved her English skills.", blanks: ["improved"] },
+      { id: 9, pattern: 2, ja: "彼はその招待を断りませんでした。", en: "He didn't refuse the invitation.", blanks: ["refuse"] },
+      { id: 10, pattern: 2, ja: "彼らは大きな目標を達成しました。", en: "They achieved their big goal.", blanks: ["achieved"] },
+      { id: 11, pattern: 2, ja: "トムは旅行をキャンセルしませんでした。", en: "Tom didn't cancel his trip.", blanks: ["cancel"] },
+      { id: 12, pattern: 2, ja: "私たちはその問題を解決しました。", en: "We solved the problem together.", blanks: ["solved"] },
+      { id: 13, pattern: 2, ja: "彼女はその試合に勝ちませんでした。", en: "She didn't win the game.", blanks: ["win"] },
+      { id: 14, pattern: 2, ja: "彼らは新しい計画を準備しました。", en: "They prepared a new plan.", blanks: ["prepared"] },
+
+      // 3. AがBしたのでCになりました・しなかったのでなりませんでした
+      { id: 15, pattern: 3, ja: "彼は一生懸命練習したので、成功しました。", en: "He practiced hard, so he succeeded.", blanks: ["so", "succeeded"] },
+      { id: 16, pattern: 3, ja: "彼女は準備しなかったので、失敗しました。", en: "She didn't prepare, so she failed.", blanks: ["prepare", "failed"] },
+      { id: 17, pattern: 3, ja: "私がよく集中したので、勝ちました。", en: "I focused well, so I won.", blanks: ["focused"] },
+      { id: 18, pattern: 3, ja: "彼は急がなかったので、電車を逃しました。", en: "He didn't hurry, so he missed the train.", blanks: ["hurry", "missed"] },
+      { id: 19, pattern: 3, ja: "雨が降ったので、試合は中止になりました。", en: "It rained, so the game was canceled.", blanks: ["so", "canceled"] },
+      { id: 20, pattern: 3, ja: "彼が謝らなかったので、彼女は怒りました。", en: "He didn't apologize, so she got angry.", blanks: ["apologize", "angry"] },
+      { id: 21, pattern: 3, ja: "私たちが協力したので、作業が早く終わりました。", en: "We cooperated, so we finished early.", blanks: ["cooperated", "finished"] },
+
+      // 4. AがBしたのはCだからだと思います
+      { id: 22, pattern: 4, ja: "彼がためらったのは、それが危険だったからだと思います。", en: "Maybe he hesitated because it was risky.", blanks: ["hesitated", "risky"] },
+      { id: 23, pattern: 4, ja: "彼女が不満を言ったのは、疲れていたからだと思います。", en: "I guess she complained because she was tired.", blanks: ["complained", "because"] },
+      { id: 24, pattern: 4, ja: "彼らが早く帰ったのは、雨が降ったからだと思います。", en: "Maybe they left early because it rained.", blanks: ["Maybe", "because"] },
+      { id: 25, pattern: 4, ja: "彼がそれを後悔したのは、失敗したからだと思います。", en: "I guess he regretted it because he failed.", blanks: ["regretted", "failed"] },
+      { id: 26, pattern: 4, ja: "彼女が笑ったのは、その話が面白かったからだと思います。", en: "Maybe she laughed because it was funny.", blanks: ["laughed", "because"] },
+      { id: 27, pattern: 4, ja: "彼が黙っていたのは、緊張していたからだと思います。", en: "I guess he stayed quiet because he was nervous.", blanks: ["quiet", "nervous"] },
+
+      // 5. 私は、AがBしたのはCだからだと思います
+      { id: 28, pattern: 5, ja: "私は、彼が成功したのは一生懸命働いたからだと思います。", en: "I think he succeeded because he worked hard.", blanks: ["think", "succeeded"] },
+      { id: 29, pattern: 5, ja: "私は、彼女が断ったのは忙しかったからだと思います。", en: "I think she refused because she was busy.", blanks: ["refused", "because"] },
+      { id: 30, pattern: 5, ja: "私は、彼らが彼を信頼したのは彼が助けたからだと思います。", en: "I think they trusted him because he helped.", blanks: ["trusted"] },
+      { id: 31, pattern: 5, ja: "私は、私たちが解決できたのは協力したからだと思います。", en: "I think we solved it because we cooperated.", blanks: ["solved", "cooperated"] },
+      { id: 32, pattern: 5, ja: "私は、彼女が遅れたのは道が混んでいたからだと思います。", en: "I think she was late because of heavy traffic.", blanks: ["late", "traffic"] },
+      { id: 33, pattern: 5, ja: "私は、彼がその仕事を辞めたのは退屈だったからだと思います。", en: "I think he quit because the job was boring.", blanks: ["quit", "boring"] },
+      { id: 34, pattern: 5, ja: "私は、彼らが賛成したのは良い計画だったからだと思います。", en: "I think they agreed because it was good.", blanks: ["agreed", "because"] },
+      { id: 35, pattern: 5, ja: "私は、彼女が合格したのは毎日勉強したからだと思います。", en: "I think she passed because she studied daily.", blanks: ["passed", "daily"] }
     ];
 
     const PATTERN_NAMES = {
@@ -771,17 +770,18 @@
       5: "5. 私は、AがBしたのはC〜"
     };
 
-    const STORAGE_KEY = "sakutto_eikaiwa_conv_v2";
+    const STORAGE_KEY = "sakutto_eikaiwa_conv_v3";
     const MISSED_KEY = "sakutto_eikaiwa_missed_v2";
     const IDB_NAME = "SakuttoEikaiwaDB";
     const IDB_STORE = "vocabStore";
-    const IDB_KEY = "vocab_4500_v1";
+    const IDB_KEY = "vocab_4500_v2";
 
     // ==========================================
     // 2. 状態変数
     // ==========================================
     let vocabList = [...SEED_WORDS];
-    let vocabByPos = { 動詞: [], 形容詞: [], 名詞: [] };
+    let convReadyVerbs = [];
+    let convReadyAdjs = [];
     let missedWordsSet = new Set(JSON.parse(localStorage.getItem(MISSED_KEY) || "[]"));
 
     let conversations = loadConversations();
@@ -800,7 +800,7 @@
     let addSelectedBlanks = [];
 
     // ==========================================
-    // 3. IndexedDB（4500語キャッシュ）＆外部辞書ロード
+    // 3. IndexedDB ＆ 高精度辞書クリーニング
     // ==========================================
     function openVocabDB() {
       return new Promise((resolve, reject) => {
@@ -840,41 +840,67 @@
 
     function applyVocabList(list) {
       vocabList = list;
-      vocabByPos = { 動詞: [], 形容詞: [], 名詞: [] };
-      vocabList.forEach(item => {
-        if (vocabByPos[item.pos]) vocabByPos[item.pos].push(item);
-      });
+      convReadyVerbs = vocabList.filter(v => v.pos === "動詞" && v.convReady && v.canTakeIt);
+      convReadyAdjs = vocabList.filter(v => v.pos === "形容詞" && v.convReady);
       document.getElementById("vocabCountBadge").textContent = `📘 ${vocabList.length.toLocaleString()}語`;
       renderVocabList();
     }
 
     function parseEJDictMeaning(rawMeaning) {
-      let cleaned = rawMeaning.trim();
+      const cleaned = rawMeaning.trim();
+      const hasVerb = cleaned.includes("{動}") || cleaned.includes("〈動〉");
+      const hasAdj = cleaned.includes("{形}");
+      const hasNoun = cleaned.includes("{名}") || cleaned.includes("〈C〉") || cleaned.includes("〈U〉");
+      const hasAdv = cleaned.includes("{副}");
+
       let pos = "その他";
+      if (hasVerb && !hasNoun) pos = "動詞";
+      else if (hasAdj && !hasNoun) pos = "形容詞";
+      else if (hasNoun) pos = "名詞";
+      else if (hasVerb) pos = "動詞";
+      else if (hasAdj) pos = "形容詞";
+      else if (hasAdv) pos = "副詞";
 
-      if (cleaned.includes("{動}") || cleaned.includes("〈動〉")) pos = "動詞";
-      else if (cleaned.includes("{形}")) pos = "形容詞";
-      else if (cleaned.includes("{名}") || cleaned.includes("〈C〉") || cleaned.includes("〈U〉")) pos = "名詞";
-      else if (cleaned.includes("{副}")) pos = "副詞";
-
-      // 表示用に最初の主要な意味を抜き出す
-      let short = cleaned
+      // 最初の主要な意味を抜き出し、記号・カッコ注釈を徹底除去
+      let firstPart = cleaned
         .replace(/\{[^}]+\}|〈[^〉]+〉|《[^》]+》|\[[^\]]+\]/g, "")
         .split(/[;/]/)[0]
-        .replace(/^\s*=\s*/, "")
         .trim();
 
-      if (short.length > 26) short = short.split(/,|、/)[0].trim();
-      if (!short) short = cleaned.slice(0, 22);
+      // 他動詞（「〜を…する」の記述がある）かどうか
+      const canTakeIt = hasVerb && /(…|〜)?を/.test(firstPart);
 
-      // 品詞タグが明記されていない場合の簡易推定
+      let short = firstPart
+        .replace(/\([^)]*\)|（[^）]*）/g, "")
+        .replace(/[『』「」"']/g, "")
+        .replace(/^[=＝・…〜～,\s]+/, "")
+        .replace(/^[をにとがでへ]+/, "")
+        .trim();
+
+      if (short.includes("、")) short = short.split("、")[0].trim();
+      if (short.includes(",")) short = short.split(",")[0].trim();
+      short = short.replace(/^[をにとがでへ]+/, "").trim();
+
+      if (!short) short = cleaned.replace(/\{[^}]+\}/g, "").slice(0, 18).trim();
+
       if (pos === "その他") {
-        if (/[する|る]$/.test(short) && !/ある|いる|なる/.test(short)) pos = "動詞";
-        else if (/[な|い|的]$/.test(short)) pos = "形容詞";
+        if (/(する|る)$/.test(short) && !/(ある|いる|なる)$/.test(short)) pos = "動詞";
+        else if (/(な|い|的)$/.test(short)) pos = "形容詞";
         else pos = "名詞";
       }
 
-      return { pos, short, full: cleaned };
+      // 会話自動生成に使って自然かどうかの厳格チェック
+      const noJunk = short.length >= 2 && short.length <= 14 && !/[…〜～()（）『』=A-Za-z0-9]/.test(short);
+      let convReady = false;
+      if (noJunk) {
+        if (pos === "動詞" && hasVerb && canTakeIt && /(る|う|く|ぐ|す|つ|ぬ|ぶ|む)$/.test(short)) {
+          convReady = true;
+        } else if (pos === "形容詞" && hasAdj && /(い|な)$/.test(short) && !/ない$/.test(short)) {
+          convReady = true;
+        }
+      }
+
+      return { pos, short, full: cleaned, convReady, canTakeIt };
     }
 
     async function fetchFullVocabulary(forceReload = false) {
@@ -899,24 +925,22 @@
       reloadBtn.style.display = "none";
       wrapEl.style.display = "block";
       fillEl.style.width = "8%";
-      titleEl.textContent = "⏳ 英単語データ（3,000語以上）を取得中...";
-      subEl.textContent = "重要語リストとパブリックドメイン英和辞書を読み込んでいます...";
+      titleEl.textContent = "⏳ 英単語データ（約4,500語）を整備中...";
+      subEl.textContent = "重要語リストと英和辞書を読み込んでいます...";
 
       try {
-        // 1. Oxford 3000 + Google 10000 頻度順リストを取得
         const [oxRes, g10kRes] = await Promise.all([
           fetch("https://raw.githubusercontent.com/sapbmw/The-Oxford-3000/master/The_Oxford_3000.txt"),
           fetch("https://raw.githubusercontent.com/first20hours/google-10000-english/master/google-10000-english-usa-no-swears.txt")
         ]);
-        if (!oxRes.ok || !g10kRes.ok) throw new Error("語彙リストの取得に失敗");
+        if (!oxRes.ok || !g10kRes.ok) throw new Error("語彙リスト取得失敗");
 
         const oxWords = (await oxRes.text()).split(/\r?\n/).map(w => w.trim().toLowerCase()).filter(w => /^[a-z]{2,16}$/.test(w));
         const g10kWords = (await g10kRes.text()).split(/\r?\n/).map(w => w.trim().toLowerCase()).filter(w => /^[a-z]{3,16}$/.test(w));
 
         fillEl.style.width = "25%";
-        subEl.textContent = "英和辞書データ（A〜Z）をダウンロード中...";
+        subEl.textContent = "英和辞書（A〜Z）をダウンロード中...";
 
-        // 2. EJDict-hand a〜z を並列取得
         const letters = "abcdefghijklmnopqrstuvwxyz".split("");
         let completed = 0;
         const dictMap = new Map();
@@ -932,9 +956,7 @@
                 const valPart = line.slice(tabIdx + 1).trim();
                 keysPart.split(",").forEach(k => {
                   const cleanKey = k.trim().toLowerCase();
-                  if (cleanKey && !dictMap.has(cleanKey)) {
-                    dictMap.set(cleanKey, valPart);
-                  }
+                  if (cleanKey && !dictMap.has(cleanKey)) dictMap.set(cleanKey, valPart);
                 });
               }
             });
@@ -943,22 +965,16 @@
           fillEl.style.width = `${25 + Math.round((completed / 26) * 65)}%`;
         }));
 
-        subEl.textContent = "高校レベル単語（4,500語）を構築中...";
-
-        // 3. SEED_WORDS + Oxford 3000 + Google 10k上位を統合して4,500語以上作成
+        subEl.textContent = "4,500語のデータを構築中...";
         const result = [];
         const seen = new Set();
 
-        SEED_WORDS.forEach(s => {
-          seen.add(s.word);
-          result.push(s);
-        });
+        SEED_WORDS.forEach(s => { seen.add(s.word); result.push(s); });
 
         const addWordEntry = (word, rank) => {
           if (seen.has(word)) return false;
           const rawM = dictMap.get(word);
           if (!rawM) return false;
-          // 参照のみの行や活用形のみの短い行を除外
           if (/^=/.test(rawM) || /の(過去形|過去分詞|現在分詞|複数形|比較級|最上級)$/.test(rawM)) return false;
 
           const parsed = parseEJDictMeaning(rawM);
@@ -970,22 +986,17 @@
             pos: parsed.pos,
             meaning: parsed.short,
             fullMeaning: parsed.full,
-            rank
+            rank,
+            convReady: parsed.convReady,
+            canTakeIt: parsed.canTakeIt
           });
           return true;
         };
 
-        // まず Oxford 3000 をランク1〜2で登録
-        oxWords.forEach((w, idx) => {
-          const rank = idx < 1000 ? 1 : 2;
-          addWordEntry(w, rank);
-        });
-
-        // 続けて頻度順リストから補完し、合計4,500語を目指す（確実に3,000語以上）
+        oxWords.forEach((w, idx) => addWordEntry(w, idx < 1000 ? 1 : 2));
         for (let i = 0; i < g10kWords.length && result.length < 4500; i++) {
-          const w = g10kWords[i];
           const rank = result.length < 1000 ? 1 : (result.length < 2500 ? 2 : 3);
-          addWordEntry(w, rank);
+          addWordEntry(g10kWords[i], rank);
         }
 
         fillEl.style.width = "100%";
@@ -998,143 +1009,124 @@
       } catch (err) {
         console.error(err);
         titleEl.textContent = "⚠️ 単語データの取得に失敗しました";
-        subEl.textContent = "通信環境をご確認のうえ「再取得」を押してください（現在20語のみ利用中）。";
+        subEl.textContent = "通信環境をご確認のうえ「再取得」を押してください。";
         reloadBtn.style.display = "inline-flex";
       }
     }
 
     // ==========================================
-    // 4. 英会話：3,000語以上連動ジェネレーター
+    // 4. 自然な日本語変換付き・単語連動ジェネレーター
     // ==========================================
+    function formatAdjJa(m, form) {
+      // form: 'desu' | 'ja_nai' | 'katta' | 'kunakatta'
+      if (m.endsWith("い")) {
+        const stem = m.slice(0, -1);
+        if (form === "desu") return m + "です";
+        if (form === "ja_nai") return stem + "くないです";
+        if (form === "katta") return stem + "かったです";
+        if (form === "kunakatta") return stem + "くなかったです";
+        if (form === "deshita") return m + "でした";
+      } else if (m.endsWith("な")) {
+        const stem = m.slice(0, -1);
+        if (form === "desu") return stem + "です";
+        if (form === "ja_nai") return stem + "ではないです";
+        if (form === "katta" || form === "deshita") return stem + "でした";
+        if (form === "kunakatta") return stem + "ではありませんでした";
+      }
+      return m;
+    }
+
     function generateDynamicConvQuestion(patternFilter, rankFilter) {
       const targetPattern = patternFilter === "all"
         ? (Math.floor(Math.random() * 5) + 1)
         : Number(patternFilter);
 
       const rankNum = rankFilter === "all" ? null : Number(rankFilter);
-      const filterByRank = (arr) => {
-        const filtered = rankNum ? arr.filter(x => x.rank === rankNum) : arr;
-        return filtered.length > 0 ? filtered : arr;
+      const filterRank = (arr) => {
+        const f = rankNum ? arr.filter(x => x.rank === rankNum) : arr;
+        return f.length > 0 ? f : arr;
       };
 
-      // 動詞・形容詞・名詞のいずれかを選ぶ（動詞・形容詞を多めに）
-      const roll = Math.random();
-      let pool = [];
-      let kind = "verb";
-      if (roll < 0.55 && vocabByPos["動詞"].length > 0) {
-        pool = filterByRank(vocabByPos["動詞"]);
-        kind = "verb";
-      } else if (roll < 0.85 && vocabByPos["形容詞"].length > 0) {
-        pool = filterByRank(vocabByPos["形容詞"]);
-        kind = "adj";
-      } else if (vocabByPos["名詞"].length > 0) {
-        pool = filterByRank(vocabByPos["名詞"]);
-        kind = "noun";
-      } else {
-        pool = filterByRank(vocabList);
-        kind = "verb";
+      const useVerb = convReadyVerbs.length > 0 && (Math.random() < 0.6 || convReadyAdjs.length === 0);
+
+      if (useVerb) {
+        const pool = filterRank(convReadyVerbs);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const w = pick.word;
+        const m = pick.meaning; // 例: 受け入れる / 改善する
+
+        const templates = {
+          1: [
+            { en: `I will ${w} it today.`, ja: `私は今日、それを${m}つもりです。`, b: [w] },
+            { en: `I don't ${w} such things.`, ja: `私はそのようなことを${m}ことはありません。`, b: [w] }
+          ],
+          2: [
+            { en: `He tried to ${w} it yesterday.`, ja: `彼は昨日、それを${m}ように努めました。`, b: [w] },
+            { en: `She couldn't ${w} it yesterday.`, ja: `彼女は昨日、それを${m}ことができませんでした。`, b: [w] }
+          ],
+          3: [
+            { en: `He practiced, so he could ${w} it.`, ja: `彼は練習したので、それを${m}ことができました。`, b: ["so", w] },
+            { en: `She didn't try, so she couldn't ${w} it.`, ja: `彼女は試さなかったので、それを${m}ことができませんでした。`, b: ["so", w] }
+          ],
+          4: [
+            { en: `Maybe he will ${w} it because it helps.`, ja: `彼がそれを${m}のは、役に立つからだと思います。`, b: [w, "because"] },
+            { en: `I guess she couldn't ${w} it because she hesitated.`, ja: `彼女がそれを${m}ことができたかったのは、ためらったからだと思います。`, b: [w] }
+          ],
+          5: [
+            { en: `I think he will ${w} it because it matters.`, ja: `私は、彼がそれを${m}のは大切だからだと思います。`, b: ["think", w] },
+            { en: `I think she didn't ${w} it because she waited.`, ja: `私は、彼女がそれを${m}つもりにならなかったのは待ったからだと思います。`, b: [w, "because"] }
+          ]
+        };
+        // パターン4の誤字修正版
+        templates[4][1].ja = `彼女がそれを${m}ことができないのは、ためらったからだと思います。`;
+        templates[4][1].en = `I guess she can't ${w} it because she hesitates.`;
+
+        const list = templates[targetPattern];
+        const chosen = list[Math.floor(Math.random() * list.length)];
+        return { id: "dyn_" + Date.now(), pattern: targetPattern, ja: chosen.ja, en: chosen.en, blanks: chosen.b, isDynamic: true, targetVocab: pick };
       }
 
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      const w = pick.word;
-      const m = pick.meaning;
+      if (convReadyAdjs.length > 0) {
+        const pool = filterRank(convReadyAdjs);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const w = pick.word;
+        const m = pick.meaning;
 
-      let en = "", ja = "", blanks = [w];
+        const templates = {
+          1: [
+            { en: `I think it is very ${w}.`, ja: `私はそれがとても${formatAdjJa(m, "desu")}と思います。`, b: [w] },
+            { en: `I know it is not ${w}.`, ja: `私はそれが${formatAdjJa(m, "ja_nai")}と知っています。`, b: [w] }
+          ],
+          2: [
+            { en: `The plan was really ${w}.`, ja: `その計画は本当に${formatAdjJa(m, "katta")}。`, b: [w] },
+            { en: `The result wasn't ${w} at all.`, ja: `その結果は全く${formatAdjJa(m, "kunakatta")}。`, b: [w] }
+          ],
+          3: [
+            { en: `He worked hard, so it became ${w}.`, ja: `彼が努力したので、それは${m.endsWith("な") ? m.slice(0,-1)+"に" : m.slice(0,-1)+"く"}なりました。`, b: ["so", w] },
+            { en: `She didn't act, so it stayed ${w}.`, ja: `彼女は行動しなかったので、それは${m.endsWith("な") ? m.slice(0,-1)+"な" : m}ままになりました。`, b: [w] }
+          ],
+          4: [
+            { en: `Maybe it was ${w} because they prepared well.`, ja: `それが${formatAdjJa(m, "katta")}のは、よく準備したからだと思います。`, b: [w, "because"] },
+            { en: `I guess it seemed ${w} because he smiled.`, ja: `それが${m.endsWith("な") ? m.slice(0,-1)+"に" : m.slice(0,-1)+"く"}見えたのは、彼が微笑んだからだと思います。`, b: [w] }
+          ],
+          5: [
+            { en: `I think it is ${w} because everyone agrees.`, ja: `私は、それが${formatAdjJa(m, "desu")}と皆が賛成するからだと思います。`, b: ["think", w] },
+            { en: `I think it wasn't ${w} because nothing changed.`, ja: `私は、それが${formatAdjJa(m, "kunakatta")}のは何も変わらなかったからだと思います。`, b: [w, "because"] }
+          ]
+        };
+        // パターン5-1の日本語をさらに自然に
+        templates[5][0].ja = `私は、それが${formatAdjJa(m, "desu")}と感じるのは皆が賛成するからだと思います。`;
 
-      if (kind === "verb") {
-        // 原形のままで100%文法的に正しい会話テンプレート（すべて10語以内）
-        const templates = {
-          1: [
-            { en: `I will ${w} it today.`, ja: `私は今日、それを「${m}」つもりです。`, b: [w] },
-            { en: `I don't ${w} such things.`, ja: `私はそのようなことを「${m}」ことはしません。`, b: [w] },
-            { en: `I try to ${w} every day.`, ja: `私は毎日「${m}」よう努めています。`, b: [w] }
-          ],
-          2: [
-            { en: `He tried to ${w} it yesterday.`, ja: `彼は昨日、それを「${m}」としました。`, b: [w] },
-            { en: `She didn't ${w} it at all.`, ja: `彼女はそれを全く「${m}」ませんでした。`, b: [w] },
-            { en: `They decided to ${w} it soon.`, ja: `彼らはすぐにそれを「${m}」と決めました。`, b: [w] }
-          ],
-          3: [
-            { en: `He practiced, so he could ${w} it.`, ja: `彼は練習したので、それを「${m}」ことができました。`, b: ["so", w] },
-            { en: `She didn't try, so she couldn't ${w} it.`, ja: `彼女は試さなかったので、それを「${m}」ませんでした。`, b: ["so", w] }
-          ],
-          4: [
-            { en: `Maybe he tried to ${w} it because it mattered.`, ja: `彼がそれを「${m}」としたのは、重要だったからだと思います。`, b: [w, "because"] },
-            { en: `I guess she didn't ${w} it because she waited.`, ja: `彼女がそれを「${m}」なかったのは、待ったからだと思います。`, b: [w] }
-          ],
-          5: [
-            { en: `I think he will ${w} it because it helps.`, ja: `私は、彼がそれを「${m}」のは役に立つからだと思います。`, b: ["think", w] },
-            { en: `I think she didn't ${w} it because she hesitated.`, ja: `私は、彼女がそれを「${m}」なかったのはためらったからだと思います。`, b: [w, "because"] }
-          ]
-        };
         const list = templates[targetPattern];
         const chosen = list[Math.floor(Math.random() * list.length)];
-        en = chosen.en; ja = chosen.ja; blanks = chosen.b;
-      } else if (kind === "adj") {
-        const templates = {
-          1: [
-            { en: `I feel it is very ${w}.`, ja: `私はそれがとても「${m}」と感じます。`, b: [w] },
-            { en: `I don't think it is ${w}.`, ja: `私はそれが「${m}」とは思いません。`, b: [w] }
-          ],
-          2: [
-            { en: `The plan was quite ${w}.`, ja: `その計画はかなり「${m}」状態でした。`, b: [w] },
-            { en: `The result wasn't ${w} at all.`, ja: `その結果は全く「${m}」ではありませんでした。`, b: [w] }
-          ],
-          3: [
-            { en: `He worked hard, so it became ${w}.`, ja: `彼が努力したので、それは「${m}」になりました。`, b: ["so", w] },
-            { en: `She didn't act, so nothing became ${w}.`, ja: `彼女は行動しなかったので、何も「${m}」になりませんでした。`, b: [w] }
-          ],
-          4: [
-            { en: `Maybe it was ${w} because they prepared well.`, ja: `それが「${m}」だったのは、よく準備したからだと思います。`, b: [w, "because"] },
-            { en: `I guess it seemed ${w} because he smiled.`, ja: `それが「${m}」に見えたのは、彼が微笑んだからだと思います。`, b: [w] }
-          ],
-          5: [
-            { en: `I think it is ${w} because everyone agrees.`, ja: `私は、それが「${m}」なのは皆が賛成するからだと思います。`, b: ["think", w] },
-            { en: `I think it wasn't ${w} because time passed.`, ja: `私は、それが「${m}」でなかったのは時間が過ぎたからだと思います。`, b: [w, "because"] }
-          ]
-        };
-        const list = templates[targetPattern];
-        const chosen = list[Math.floor(Math.random() * list.length)];
-        en = chosen.en; ja = chosen.ja; blanks = chosen.b;
-      } else {
-        const templates = {
-          1: [
-            { en: `I need this ${w} right now.`, ja: `私は今すぐこの「${m}」が必要です。`, b: [w] },
-            { en: `I don't want that ${w} today.`, ja: `私は今日その「${m}」を望みません。`, b: [w] }
-          ],
-          2: [
-            { en: `She checked her ${w} carefully.`, ja: `彼女は自分の「${m}」を注意深く確認しました。`, b: [w] },
-            { en: `He didn't mention his ${w}.`, ja: `彼は自分の「${m}」について触れませんでした。`, b: [w] }
-          ],
-          3: [
-            { en: `He saved money, so he got that ${w}.`, ja: `彼はお金を貯めたので、その「${m}」を得ました。`, b: ["so", w] },
-            { en: `She didn't ask, so she missed the ${w}.`, ja: `彼女は尋ねなかったので、その「${m}」を逃しました。`, b: [w] }
-          ],
-          4: [
-            { en: `Maybe he brought his ${w} because he cared.`, ja: `彼が「${m}」を持ってきたのは、気にかけていたからだと思います。`, b: [w, "because"] }
-          ],
-          5: [
-            { en: `I think she kept that ${w} because it mattered.`, ja: `私は、彼女がその「${m}」を保ったのは大切だったからだと思います。`, b: ["think", w] }
-          ]
-        };
-        const list = templates[targetPattern];
-        const chosen = list[Math.floor(Math.random() * list.length)];
-        en = chosen.en; ja = chosen.ja; blanks = chosen.b;
+        return { id: "dyn_" + Date.now(), pattern: targetPattern, ja: chosen.ja, en: chosen.en, blanks: chosen.b, isDynamic: true, targetVocab: pick };
       }
 
-      return {
-        id: "dyn_" + Date.now(),
-        pattern: targetPattern,
-        ja,
-        en,
-        blanks,
-        isDynamic: true,
-        targetVocab: pick
-      };
+      return null;
     }
 
     // ==========================================
-    // 5. ナビゲーション & 音声
+    // 5. 共通・ユーティリティ
     // ==========================================
     function loadConversations() {
       try {
@@ -1203,10 +1195,12 @@
     }
 
     function getRandomDummyWords(count, excludeSet) {
+      const pool = (convReadyVerbs.length + convReadyAdjs.length > 20)
+        ? [...convReadyVerbs, ...convReadyAdjs]
+        : vocabList;
       const dummies = [];
-      const maxTries = 60;
-      for (let i = 0; i < maxTries && dummies.length < count; i++) {
-        const w = vocabList[Math.floor(Math.random() * vocabList.length)].word;
+      for (let i = 0; i < 60 && dummies.length < count; i++) {
+        const w = pool[Math.floor(Math.random() * pool.length)].word;
         if (!excludeSet.has(w.toLowerCase())) {
           dummies.push(w);
           excludeSet.add(w.toLowerCase());
@@ -1230,19 +1224,20 @@
       const patternFilter = document.getElementById("patternFilter").value;
       const rankFilter = document.getElementById("convVocabRank").value;
 
-      const useDynamic = sourceMode === "vocab" || (sourceMode === "mix" && Math.random() < 0.65);
+      // ミックス時は自然な定番フレーズを6割、単語連動を4割で出題
+      const tryDynamic = sourceMode === "vocab" || (sourceMode === "mix" && Math.random() < 0.45);
+      let nextQ = tryDynamic ? generateDynamicConvQuestion(patternFilter, rankFilter) : null;
 
-      if (useDynamic && vocabList.length > 0) {
-        currentConv = generateDynamicConvQuestion(patternFilter, rankFilter);
-      } else {
+      if (!nextQ) {
         let pool = patternFilter === "all"
           ? conversations
           : conversations.filter(c => String(c.pattern) === String(patternFilter));
         if (pool.length === 0) pool = conversations;
         const candidates = pool.length > 1 && currentConv ? pool.filter(c => c.id !== currentConv.id) : pool;
-        currentConv = candidates[Math.floor(Math.random() * candidates.length)];
+        nextQ = candidates[Math.floor(Math.random() * candidates.length)];
       }
 
+      currentConv = nextQ;
       convAnswered = false;
       const tokens = tokenizeSentence(currentConv.en);
       document.getElementById("convPatternTag").textContent = PATTERN_NAMES[currentConv.pattern] || "会話";
@@ -1285,486 +1280,4 @@
       lv1ActiveSlot = 0;
 
       const correctWords = lv1BlankIndices.map(i => tokens[i].clean);
-      const lowerSet = new Set(correctWords.map(w => w.toLowerCase()));
-      const dummies = getRandomDummyWords(5 - correctWords.length, lowerSet);
-      const finalChoices = shuffleArray([...correctWords, ...dummies]);
-      lv1ChoiceUsed = new Array(finalChoices.length).fill(false);
-
-      renderLv1(finalChoices);
-    }
-
-    function renderLv1(choices) {
-      const box = document.getElementById("lv1SentenceBox");
-      box.innerHTML = "";
-      lv1Tokens.forEach(tok => {
-        if (!tok.isBlank) {
-          const span = document.createElement("span");
-          span.textContent = tok.raw;
-          box.appendChild(span);
-        } else {
-          const slotIdx = tok.blankOrder;
-          const wrap = document.createElement("span");
-          wrap.style.display = "inline-flex";
-          wrap.style.alignItems = "center";
-          const slot = document.createElement("span");
-          slot.className = "blank-slot";
-          if (lv1Answers[slotIdx]) {
-            slot.classList.add("filled");
-            slot.textContent = lv1Answers[slotIdx].word;
-          } else {
-            slot.textContent = `(${slotIdx + 1})`;
-            if (slotIdx === lv1ActiveSlot) slot.classList.add("active-slot");
-          }
-          slot.onclick = () => {
-            if (convAnswered) return;
-            if (lv1Answers[slotIdx]) {
-              lv1ChoiceUsed[lv1Answers[slotIdx].choiceIdx] = false;
-              lv1Answers[slotIdx] = null;
-            }
-            lv1ActiveSlot = slotIdx;
-            renderLv1(choices);
-          };
-          wrap.appendChild(slot);
-          if (tok.punct) {
-            const p = document.createElement("span");
-            p.textContent = tok.punct;
-            wrap.appendChild(p);
-          }
-          box.appendChild(wrap);
-        }
-      });
-
-      const choicesEl = document.getElementById("lv1Choices");
-      choicesEl.innerHTML = "";
-      choices.forEach((word, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "choice-btn";
-        if (lv1ChoiceUsed[idx]) btn.classList.add("used");
-        btn.textContent = word;
-        btn.onclick = () => {
-          if (convAnswered || lv1ChoiceUsed[idx]) return;
-          let targetSlot = lv1ActiveSlot;
-          if (lv1Answers[targetSlot] !== null) {
-            const emptyIdx = lv1Answers.findIndex(a => a === null);
-            if (emptyIdx === -1) return;
-            targetSlot = emptyIdx;
-          }
-          lv1Answers[targetSlot] = { word, choiceIdx: idx };
-          lv1ChoiceUsed[idx] = true;
-          const nextEmpty = lv1Answers.findIndex(a => a === null);
-          lv1ActiveSlot = nextEmpty === -1 ? targetSlot : nextEmpty;
-          renderLv1(choices);
-          if (lv1Answers.every(a => a !== null)) checkLv1();
-        };
-        choicesEl.appendChild(btn);
-      });
-    }
-
-    function checkLv1() {
-      const isCorrect = lv1BlankIndices.every((tokenIdx, slotIdx) =>
-        lv1Answers[slotIdx].word.toLowerCase() === lv1Tokens[tokenIdx].clean.toLowerCase()
-      );
-      showConvFeedback(isCorrect);
-    }
-
-    function setupLv2(tokens) {
-      lv2CorrectWords = tokens.map(t => t.clean);
-      const lowerCorrect = new Set(lv2CorrectWords.map(w => w.toLowerCase()));
-      const dummyCount = lv2CorrectWords.length <= 5 ? 2 : 3;
-      const dummies = getRandomDummyWords(dummyCount, lowerCorrect);
-      const combined = shuffleArray([...lv2CorrectWords, ...dummies]);
-      lv2BankItems = combined.map((word, idx) => ({ id: idx, word, used: false }));
-      lv2SelectedIds = [];
-      renderLv2();
-    }
-
-    function renderLv2() {
-      const tray = document.getElementById("lv2Tray");
-      tray.innerHTML = "";
-      if (lv2SelectedIds.length === 0) {
-        const ph = document.createElement("span");
-        ph.style.cssText = "color:#94a3b8; font-size:0.84rem;";
-        ph.textContent = "下の単語をタップして文を作ってください";
-        tray.appendChild(ph);
-      } else {
-        lv2SelectedIds.forEach(id => {
-          const item = lv2BankItems.find(x => x.id === id);
-          const chip = document.createElement("button");
-          chip.className = "word-chip selected";
-          chip.textContent = item.word;
-          chip.onclick = () => {
-            if (convAnswered) return;
-            item.used = false;
-            lv2SelectedIds = lv2SelectedIds.filter(x => x !== id);
-            renderLv2();
-          };
-          tray.appendChild(chip);
-        });
-      }
-
-      const bank = document.getElementById("lv2Bank");
-      bank.innerHTML = "";
-      lv2BankItems.forEach(item => {
-        const chip = document.createElement("button");
-        chip.className = "word-chip";
-        if (item.used) chip.classList.add("dimmed");
-        chip.textContent = item.word;
-        chip.onclick = () => {
-          if (convAnswered || item.used) return;
-          item.used = true;
-          lv2SelectedIds.push(item.id);
-          renderLv2();
-        };
-        bank.appendChild(chip);
-      });
-    }
-
-    function resetLv2() {
-      if (convAnswered) return;
-      lv2BankItems.forEach(i => (i.used = false));
-      lv2SelectedIds = [];
-      renderLv2();
-    }
-
-    function checkLv2() {
-      if (convAnswered || lv2SelectedIds.length === 0) return;
-      const userWords = lv2SelectedIds.map(id => lv2BankItems.find(x => x.id === id).word);
-      const isCorrect = userWords.length === lv2CorrectWords.length &&
-        userWords.every((w, i) => w.toLowerCase() === lv2CorrectWords[i].toLowerCase());
-      showConvFeedback(isCorrect);
-    }
-
-    function setupLv3() {
-      document.getElementById("lv3Input").value = "";
-      document.getElementById("lv3HintBox").style.display = "none";
-    }
-
-    function showLv3Hint() {
-      const words = tokenizeSentence(currentConv.en).map(t => t.clean);
-      const hintWords = words.map((w, i) => (i === 0 ? w : w[0] + "_".repeat(Math.max(1, w.length - 1))));
-      const box = document.getElementById("lv3HintBox");
-      box.textContent = `ヒント（${words.length}語）： ${hintWords.join(" ")}`;
-      box.style.display = "block";
-    }
-
-    function toggleVoiceInput() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        alert("お使いのブラウザは音声入力未対応です（iOS Safari / Android ChromeのHTTPS環境で利用できます）。");
-        return;
-      }
-      if (isListening) { stopVoiceIfActive(); return; }
-      recognition = new SpeechRecognition();
-      recognition.lang = "en-US";
-      recognition.interimResults = true;
-      const micBtn = document.getElementById("micBtn");
-      const inputEl = document.getElementById("lv3Input");
-
-      recognition.onstart = () => {
-        isListening = true;
-        micBtn.classList.add("listening");
-        micBtn.textContent = "⏹️ 聞き取り中...（タップで停止）";
-      };
-      recognition.onresult = (event) => {
-        let t = "";
-        for (let i = 0; i < event.results.length; i++) t += event.results[i][0].transcript;
-        inputEl.value = t;
-      };
-      recognition.onerror = () => stopVoiceIfActive();
-      recognition.onend = () => stopVoiceIfActive();
-      try { recognition.start(); } catch { stopVoiceIfActive(); }
-    }
-
-    function stopVoiceIfActive() {
-      if (recognition && isListening) try { recognition.stop(); } catch {}
-      isListening = false;
-      const micBtn = document.getElementById("micBtn");
-      if (micBtn) { micBtn.classList.remove("listening"); micBtn.textContent = "🎤 音声入力する"; }
-    }
-
-    function checkLv3() {
-      if (convAnswered) return;
-      stopVoiceIfActive();
-      const userVal = document.getElementById("lv3Input").value;
-      if (!userVal.trim()) { alert("英語を入力するか音声入力してください。"); return; }
-      showConvFeedback(normalizeForCompare(userVal) === normalizeForCompare(currentConv.en));
-    }
-
-    function showConvFeedback(isCorrect) {
-      convAnswered = true;
-      updateStreak(isCorrect);
-      const fb = document.getElementById("convFeedback");
-      fb.className = "feedback-box show " + (isCorrect ? "correct" : "wrong");
-      document.getElementById("convFeedbackTitle").textContent = isCorrect ? "🎉 正解！素晴らしい！" : "❌ おしい！正解はこちら：";
-      document.getElementById("convCorrectEn").textContent = currentConv.en;
-
-      const tipEl = document.getElementById("convVocabTip");
-      if (currentConv.targetVocab) {
-        const v = currentConv.targetVocab;
-        tipEl.innerHTML = `📘 ターゲット単語：<strong>${v.word}</strong> [${v.pos}] ＝ ${v.fullMeaning || v.meaning}`;
-      } else {
-        tipEl.textContent = "";
-      }
-      speakText(currentConv.en);
-    }
-
-    function speakCurrentConv() { if (currentConv) speakText(currentConv.en); }
-
-    // ==========================================
-    // 7. 英単語セクション（4500語対応クイズ＆検索）
-    // ==========================================
-    function setVocabMode(mode) {
-      document.getElementById("vocabTabQuiz").classList.toggle("active", mode === "quiz");
-      document.getElementById("vocabTabList").classList.toggle("active", mode === "list");
-      document.getElementById("vocabQuizArea").style.display = mode === "quiz" ? "block" : "none";
-      document.getElementById("vocabListArea").style.display = mode === "list" ? "block" : "none";
-    }
-
-    function loadNextVocabQuiz() {
-      vocabAnswered = false;
-      const filterVal = document.getElementById("vocabRankFilter").value;
-      let pool = vocabList;
-      if (filterVal === "missed") {
-        const missedPool = vocabList.filter(v => missedWordsSet.has(v.word));
-        pool = missedPool.length > 0 ? missedPool : vocabList;
-      } else if (filterVal !== "all") {
-        const rankPool = vocabList.filter(v => String(v.rank) === filterVal);
-        if (rankPool.length > 0) pool = rankPool;
-      }
-
-      currentVocabQuiz = pool[Math.floor(Math.random() * pool.length)];
-      document.getElementById("vocabPosTag").textContent = currentVocabQuiz.pos;
-      document.getElementById("vocabRankTag").textContent = `Rank ${currentVocabQuiz.rank}`;
-      document.getElementById("vocabQuizWord").textContent = currentVocabQuiz.word;
-      document.getElementById("vocabFeedback").className = "feedback-box";
-
-      // ダミー選択肢をランダムに3つ選ぶ
-      const others = [];
-      const usedMeanings = new Set([currentVocabQuiz.meaning]);
-      let guard = 0;
-      while (others.length < 3 && guard < 80) {
-        guard++;
-        const cand = vocabList[Math.floor(Math.random() * vocabList.length)];
-        if (!usedMeanings.has(cand.meaning)) {
-          usedMeanings.add(cand.meaning);
-          others.push(cand);
-        }
-      }
-      const options = shuffleArray([currentVocabQuiz, ...others]);
-
-      const choicesEl = document.getElementById("vocabChoices");
-      choicesEl.innerHTML = "";
-      options.forEach(opt => {
-        const btn = document.createElement("button");
-        btn.className = "choice-btn";
-        btn.textContent = opt.meaning;
-        btn.onclick = () => checkVocabAnswer(opt, btn);
-        choicesEl.appendChild(btn);
-      });
-    }
-
-    function checkVocabAnswer(selected, btnEl) {
-      if (vocabAnswered) return;
-      vocabAnswered = true;
-      vocabTotal++;
-
-      const isCorrect = selected.word === currentVocabQuiz.word;
-      if (isCorrect) {
-        vocabCorrect++;
-        missedWordsSet.delete(currentVocabQuiz.word);
-      } else {
-        missedWordsSet.add(currentVocabQuiz.word);
-      }
-      localStorage.setItem(MISSED_KEY, JSON.stringify([...missedWordsSet]));
-      updateStreak(isCorrect);
-
-      document.getElementById("vocabScoreTag").textContent = `正解 ${vocabCorrect} / ${vocabTotal}`;
-      document.querySelectorAll("#vocabChoices .choice-btn").forEach(b => {
-        if (b.textContent === currentVocabQuiz.meaning) b.classList.add("correct-pick");
-        else if (b === btnEl && !isCorrect) b.classList.add("wrong-pick");
-      });
-
-      const fb = document.getElementById("vocabFeedback");
-      fb.className = "feedback-box show " + (isCorrect ? "correct" : "wrong");
-      document.getElementById("vocabFeedbackText").textContent = isCorrect
-        ? "🎉 正解！"
-        : `❌ 正解は「${currentVocabQuiz.meaning}」`;
-      document.getElementById("vocabFullMeaningBox").textContent =
-        `詳しい意味：${currentVocabQuiz.fullMeaning || currentVocabQuiz.meaning}`;
-      speakText(currentVocabQuiz.word);
-    }
-
-    function speakVocabQuizWord() { if (currentVocabQuiz) speakText(currentVocabQuiz.word); }
-
-    function getFilteredVocabList() {
-      const q = document.getElementById("vocabSearchInput").value.trim().toLowerCase();
-      const rank = document.getElementById("vocabListRank").value;
-      return vocabList.filter(v => {
-        if (rank !== "all" && String(v.rank) !== rank) return false;
-        if (q && !v.word.includes(q) && !(v.fullMeaning || v.meaning).toLowerCase().includes(q)) return false;
-        return true;
-      });
-    }
-
-    function changeVocabPage(delta) {
-      vocabPage += delta;
-      renderVocabList();
-    }
-
-    function renderVocabList() {
-      const filtered = getFilteredVocabList();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / VOCAB_PAGE_SIZE));
-      if (vocabPage < 1) vocabPage = 1;
-      if (vocabPage > totalPages) vocabPage = totalPages;
-
-      const start = (vocabPage - 1) * VOCAB_PAGE_SIZE;
-      const slice = filtered.slice(start, start + VOCAB_PAGE_SIZE);
-
-      document.getElementById("vocabListCountInfo").textContent =
-        `該当: ${filtered.length.toLocaleString()}語（${start + 1}〜${start + slice.length}件目を表示）`;
-      document.getElementById("vocabPageInfo").textContent = `${vocabPage} / ${totalPages}`;
-      document.getElementById("vocabPrevBtn").disabled = vocabPage <= 1;
-      document.getElementById("vocabNextBtn").disabled = vocabPage >= totalPages;
-
-      const container = document.getElementById("vocabListContainer");
-      container.innerHTML = "";
-      slice.forEach(v => {
-        const row = document.createElement("div");
-        row.className = "vocab-item";
-        row.innerHTML = `
-          <div>
-            <div>
-              <span class="vocab-word">${v.word}</span>
-              <span class="vocab-pos">${v.pos}</span>
-              <span class="vocab-pos">R${v.rank}</span>
-            </div>
-            <div class="vocab-meaning">${v.meaning}</div>
-          </div>
-          <button class="speak-btn" onclick="speakText('${v.word}')">🔊</button>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    // ==========================================
-    // 8. 問題追加・単語インポート管理
-    // ==========================================
-    function updateAddWordPreview() {
-      const en = document.getElementById("addEn").value;
-      const tokens = tokenizeSentence(en);
-      const countMsg = document.getElementById("addWordCountMsg");
-      countMsg.textContent = `単語数: ${tokens.length}語（10語以内推奨）`;
-      countMsg.className = "word-count-msg" + (tokens.length > 10 ? " warn" : "");
-
-      const group = document.getElementById("addBlankSelectorGroup");
-      const container = document.getElementById("addBlankTokens");
-      addSelectedBlanks = addSelectedBlanks.filter(w => tokens.some(t => t.clean === w));
-      if (tokens.length === 0) { group.style.display = "none"; return; }
-
-      group.style.display = "block";
-      container.innerHTML = "";
-      tokens.forEach(t => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "word-chip" + (addSelectedBlanks.includes(t.clean) ? " selected" : "");
-        chip.textContent = t.clean;
-        chip.onclick = () => {
-          if (addSelectedBlanks.includes(t.clean)) addSelectedBlanks = addSelectedBlanks.filter(x => x !== t.clean);
-          else {
-            if (addSelectedBlanks.length >= 2) addSelectedBlanks.shift();
-            addSelectedBlanks.push(t.clean);
-          }
-          updateAddWordPreview();
-        };
-        container.appendChild(chip);
-      });
-    }
-
-    function addConversation() {
-      const pattern = Number(document.getElementById("addPattern").value);
-      const ja = document.getElementById("addJa").value.trim();
-      const en = document.getElementById("addEn").value.trim();
-      if (!ja || !en) { alert("日本語と英語の両方を入力してください。"); return; }
-
-      const tokens = tokenizeSentence(en);
-      if (tokens.length > 12 && !confirm(`単語数が${tokens.length}語あります。10語以内推奨ですが追加しますか？`)) return;
-
-      conversations.unshift({ id: Date.now(), pattern, ja, en, blanks: [...addSelectedBlanks] });
-      saveConversations();
-      document.getElementById("addJa").value = "";
-      document.getElementById("addEn").value = "";
-      addSelectedBlanks = [];
-      updateAddWordPreview();
-      renderManageList();
-      alert("新しい英会話フレーズを追加しました！");
-    }
-
-    async function importBulkVocab() {
-      const text = document.getElementById("bulkVocabInput").value.trim();
-      if (!text) return;
-      const lines = text.split(/\r?\n/);
-      let added = 0;
-      const existing = new Set(vocabList.map(v => v.word));
-      lines.forEach(line => {
-        const parts = line.split(/[,\t]/);
-        if (parts.length >= 2) {
-          const word = parts[0].trim().toLowerCase();
-          const meaning = parts.slice(1).join(" ").trim();
-          if (word && meaning && !existing.has(word)) {
-            existing.add(word);
-            vocabList.unshift({ word, pos: "名詞", meaning, fullMeaning: meaning, rank: 2 });
-            added++;
-          }
-        }
-      });
-      if (added > 0) {
-        await setCachedVocab(vocabList);
-        applyVocabList(vocabList);
-        document.getElementById("bulkVocabInput").value = "";
-        alert(`${added}語を追加しました！（現在 合計 ${vocabList.length.toLocaleString()}語）`);
-      } else {
-        alert("追加できる新しい単語が見つかりませんでした。書式を確認してください。");
-      }
-    }
-
-    function deleteConversation(id) {
-      if (conversations.length <= 1) { alert("最後の1問は削除できません。"); return; }
-      conversations = conversations.filter(c => c.id !== id);
-      saveConversations();
-      renderManageList();
-    }
-
-    function resetToDefaultData() {
-      if (!confirm("定番フレーズを初期の20問に戻しますか？")) return;
-      conversations = JSON.parse(JSON.stringify(DEFAULT_CONVERSATIONS));
-      saveConversations();
-      renderManageList();
-      currentConv = null;
-    }
-
-    function renderManageList() {
-      document.getElementById("totalConvCount").textContent = conversations.length;
-      const container = document.getElementById("manageListContainer");
-      container.innerHTML = "";
-      conversations.forEach(c => {
-        const div = document.createElement("div");
-        div.className = "manage-item";
-        div.innerHTML = `
-          <div style="flex:1;">
-            <span class="tag" style="margin-bottom:4px; display:inline-block;">${PATTERN_NAMES[c.pattern] || "会話"}</span>
-            <div style="font-size:0.88rem; font-weight:700;">${c.ja}</div>
-            <div style="font-size:0.84rem; color:var(--primary-dark);">${c.en}</div>
-          </div>
-          <button class="btn btn-danger btn-sm" onclick="deleteConversation(${c.id})">削除</button>
-        `;
-        container.appendChild(div);
-      });
-    }
-
-    // 初期化実行
-    applyVocabList(SEED_WORDS);
-    renderManageList();
-    fetchFullVocabulary(false);
-  </script>
-</body>
-</html>
+      const
