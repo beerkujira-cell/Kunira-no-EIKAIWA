@@ -6,422 +6,94 @@
   <title>サクッと英会話 - 4500語×実践フレーズ</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-light: #eff6ff;
-      --accent: #0d9488;
-      --accent-light: #f0fdfa;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --warning: #d97706;
-      --warning-bg: #fef3c7;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 16px;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-light: #eff6ff;
+      --accent: #0d9488; --accent-light: #f0fdfa;
+      --success: #16a34a; --success-bg: #dcfce7;
+      --danger: #dc2626; --danger-bg: #fee2e2;
+      --warning: #d97706; --warning-bg: #fef3c7;
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      touch-action: manipulation;
-    }
-
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      padding-bottom: 78px;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary), #3b82f6);
-      color: white;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.2);
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.08rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .header-badges { display: flex; gap: 6px; align-items: center; }
-
-    .streak-badge {
-      font-size: 0.74rem;
-      background: rgba(255, 255, 255, 0.22);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; touch-action: manipulation; }
+    .app-shell { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: 76px; }
+    header { background: linear-gradient(135deg, var(--primary), #3b82f6); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(37,99,235,0.2); }
+    header h1 { margin: 0; font-size: 1.08rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .header-badges { display: flex; gap: 6px; }
+    .streak-badge { font-size: 0.74rem; background: rgba(255,255,255,0.22); padding: 3px 9px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
     main { flex: 1; padding: 14px; }
-    .view { display: none; animation: fadeIn 0.18s ease; }
+    .view { display: none; }
     .view.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 15px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      border: 1px solid var(--border);
-      margin-bottom: 13px;
-    }
-
-    .section-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 0 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s, opacity 0.15s;
-      width: 100%;
-    }
-
+    .card { background: var(--card); border-radius: 16px; padding: 15px; box-shadow: 0 2px 8px rgba(15,23,42,0.05); border: 1px solid var(--border); margin-bottom: 13px; }
+    .section-title { font-size: 0.92rem; font-weight: 700; color: var(--muted); margin: 0 0 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-weight: 700; cursor: pointer; width: 100%; }
     .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.45; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
     .btn-sm { padding: 8px 12px; font-size: 0.82rem; width: auto; border-radius: 10px; }
-
-    .sync-card {
-      background: linear-gradient(135deg, #eff6ff, #f0fdfa);
-      border: 1.5px solid #bfdbfe;
-    }
-
-    .progress-bar-wrap {
-      width: 100%;
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
+    .sync-card { background: linear-gradient(135deg, #eff6ff, #f0fdfa); border: 1.5px solid #bfdbfe; }
+    .progress-bar-wrap { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.25s; }
     .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .mode-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 12px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .mode-card:active { transform: scale(0.97); }
+    .mode-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px 12px; text-align: center; cursor: pointer; }
     .mode-card.conv { border-color: #bfdbfe; background: linear-gradient(180deg, #eff6ff 0%, #fff 100%); }
     .mode-card.vocab { border-color: #99f6e4; background: linear-gradient(180deg, #f0fdfa 0%, #fff 100%); }
-    .mode-icon { font-size: 1.9rem; margin-bottom: 4px; display: block; }
+    .mode-icon { font-size: 1.9rem; display: block; margin-bottom: 4px; }
     .mode-card h2 { margin: 0 0 4px; font-size: 1.02rem; }
     .mode-card p { margin: 0; font-size: 0.76rem; color: var(--muted); }
-
     .pattern-list { list-style: none; padding: 0; margin: 0; font-size: 0.85rem; }
-    .pattern-list li {
-      padding: 7px 0;
-      border-bottom: 1px dashed var(--border);
-      display: flex;
-      gap: 8px;
-      align-items: baseline;
-    }
+    .pattern-list li { padding: 7px 0; border-bottom: 1px dashed var(--border); display: flex; gap: 8px; align-items: baseline; }
     .pattern-list li:last-child { border-bottom: none; }
-    .pattern-num {
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.74rem;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
+    .pattern-num { background: var(--primary-light); color: var(--primary); font-weight: 700; font-size: 0.74rem; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .pill-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
-    .pill {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--muted);
-    }
+    .pill { padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--muted); }
     .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .pill.accent.active { background: var(--accent); border-color: var(--accent); }
-
-    select, input[type="text"], textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      font-size: 0.92rem;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text);
-    }
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
-
-    .quiz-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .tag {
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.74rem;
-    }
+    select, input[type="text"], textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 0.92rem; font-family: inherit; background: #fff; color: var(--text); }
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; gap: 6px; flex-wrap: wrap; }
+    .tag { background: var(--primary-light); color: var(--primary); padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; }
     .tag.accent { background: var(--accent-light); color: var(--accent); }
     .tag.warn { background: var(--warning-bg); color: var(--warning); }
-
-    .ja-prompt { font-size: 1.12rem; font-weight: 700; margin: 8px 0 12px; line-height: 1.45; }
-
-    .sentence-box {
-      background: #f1f5f9;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 1.06rem;
-      font-weight: 600;
-      line-height: 1.85;
-      margin-bottom: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .blank-slot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 74px;
-      padding: 2px 10px;
-      border-radius: 8px;
-      border: 2px dashed var(--primary);
-      background: #fff;
-      color: var(--primary);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .blank-slot.active-slot { background: var(--primary-light); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18); }
+    .ja-prompt { font-size: 1.12rem; font-weight: 700; margin: 8px 0 12px; }
+    .sentence-box { background: #f1f5f9; border-radius: 12px; padding: 13px; font-size: 1.05rem; font-weight: 600; line-height: 1.85; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .blank-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 72px; padding: 2px 10px; border-radius: 8px; border: 2px dashed var(--primary); background: #fff; color: var(--primary); font-weight: 700; cursor: pointer; }
+    .blank-slot.active-slot { background: var(--primary-light); box-shadow: 0 0 0 3px rgba(37,99,235,0.18); }
     .blank-slot.filled { border-style: solid; background: var(--primary); color: #fff; }
-
     .choices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .choice-btn {
-      padding: 11px 10px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-      text-align: center;
-      word-break: break-word;
-    }
+    .choice-btn { padding: 11px 10px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; font-size: 0.92rem; font-weight: 600; cursor: pointer; color: var(--text); text-align: center; word-break: break-word; }
     .choice-btn.used { opacity: 0.35; pointer-events: none; }
     .choice-btn.correct-pick { background: var(--success-bg); border-color: var(--success); color: var(--success); }
     .choice-btn.wrong-pick { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
-
-    .answer-tray {
-      min-height: 62px;
-      background: #f1f5f9;
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-      margin-bottom: 11px;
-    }
+    .answer-tray { min-height: 60px; background: #f1f5f9; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 10px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 11px; }
     .word-bank { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; justify-content: center; }
-    .word-chip {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
+    .word-chip { padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
     .word-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
     .word-chip.dimmed { opacity: 0.25; pointer-events: none; }
-
     .voice-row { display: flex; gap: 8px; margin: 10px 0; }
     .mic-btn { background: var(--accent-light); color: var(--accent); border: 1.5px solid var(--accent); }
-    .mic-btn.listening { background: var(--danger); color: #fff; border-color: var(--danger); animation: pulse 1.2s infinite; }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
-      70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-    }
-    .hint-box {
-      font-size: 0.84rem;
-      color: var(--muted);
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      padding: 8px 11px;
-      border-radius: 10px;
-      margin-top: 8px;
-    }
-
+    .mic-btn.listening { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .hint-box { font-size: 0.84rem; color: var(--muted); background: #f8fafc; border: 1px solid var(--border); padding: 8px 11px; border-radius: 10px; margin-top: 8px; }
     .feedback-box { border-radius: 12px; padding: 13px; margin-top: 12px; display: none; }
     .feedback-box.show { display: block; }
     .feedback-box.correct { background: var(--success-bg); border: 1px solid #86efac; color: #14532d; }
     .feedback-box.wrong { background: var(--danger-bg); border: 1px solid #fca5a5; color: #7f1d1d; }
-    .feedback-answer {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin: 6px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .vocab-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-    }
+    .feedback-answer { font-size: 1.02rem; font-weight: 700; margin: 6px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .vocab-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px; }
     .vocab-item:last-child { border-bottom: none; }
     .vocab-word { font-size: 1.04rem; font-weight: 700; color: var(--primary-dark); }
-    .vocab-pos {
-      font-size: 0.7rem;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 6px;
-      margin-left: 5px;
-    }
+    .vocab-pos { font-size: 0.7rem; color: var(--muted); background: #f1f5f9; padding: 2px 6px; border-radius: 6px; margin-left: 5px; }
     .vocab-meaning { font-size: 0.86rem; margin-top: 2px; }
-    .speak-btn {
-      background: var(--primary-light);
-      color: var(--primary);
-      border: none;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .pagination-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 12px;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
+    .speak-btn { background: var(--primary-light); color: var(--primary); border: none; border-radius: 10px; padding: 8px 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .pagination-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
     .form-group { margin-bottom: 11px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
     .word-count-msg { font-size: 0.76rem; margin-top: 4px; color: var(--muted); }
     .word-count-msg.warn { color: var(--danger); font-weight: 700; }
-    .manage-item {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .manage-item:last-child { border-bottom: none; }
-
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 30;
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-    .nav-btn {
-      background: none;
-      border: none;
-      padding: 8px 4px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-    }
+    .manage-item { padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    nav.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 30; padding-bottom: env(safe-area-inset-bottom); }
+    .nav-btn { background: none; border: none; padding: 8px 4px; font-size: 0.72rem; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
     .nav-btn span.ico { font-size: 1.22rem; }
     .nav-btn.active { color: var(--primary); }
   </style>
@@ -439,34 +111,19 @@
     </header>
 
     <main>
-      <!-- HOME VIEW -->
       <section id="view-home" class="view active">
-        <div class="card sync-card" id="dictStatusCard">
+        <div class="card sync-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <strong style="font-size:0.9rem;" id="dictStatusTitle">📚 高校・重要英単語データベース</strong>
             <button class="btn btn-primary btn-sm" id="dictReloadBtn" onclick="fetchFullVocabulary(true)" style="display:none;">再取得</button>
           </div>
-          <div class="progress-bar-wrap" id="dictProgressWrap">
-            <div class="progress-bar-fill" id="dictProgressFill"></div>
-          </div>
-          <div style="font-size:0.8rem; color:var(--muted);" id="dictStatusSub">
-            3,000語以上の単語データを準備しています...
-          </div>
+          <div class="progress-bar-wrap" id="dictProgressWrap"><div class="progress-bar-fill" id="dictProgressFill"></div></div>
+          <div style="font-size:0.8rem; color:var(--muted);" id="dictStatusSub">3,000語以上の単語データを準備しています...</div>
         </div>
-
         <div class="hero-grid">
-          <div class="mode-card conv" onclick="switchView('conv')">
-            <span class="mode-icon">🗣️</span>
-            <h2>英会話練習</h2>
-            <p>Lv1〜3 × 単語連動フレーズ</p>
-          </div>
-          <div class="mode-card vocab" onclick="switchView('vocab')">
-            <span class="mode-icon">📘</span>
-            <h2>高校英単語</h2>
-            <p>3,000語超をクイズ＆検索</p>
-          </div>
+          <div class="mode-card conv" onclick="switchView('conv')"><span class="mode-icon">🗣️</span><h2>英会話練習</h2><p>Lv1〜3 × 単語連動</p></div>
+          <div class="mode-card vocab" onclick="switchView('vocab')"><span class="mode-icon">📘</span><h2>高校英単語</h2><p>4,500語をクイズ＆検索</p></div>
         </div>
-
         <div class="card">
           <p class="section-title">📌 練習する5つの基本会話パターン</p>
           <ul class="pattern-list">
@@ -479,7 +136,6 @@
         </div>
       </section>
 
-      <!-- CONVERSATION VIEW -->
       <section id="view-conv" class="view">
         <div class="card">
           <p class="section-title">⚙️ レベル・出題設定</p>
@@ -488,17 +144,17 @@
             <button class="pill" onclick="setConvLevel(2)">Lv.2 並べ替え</button>
             <button class="pill" onclick="setConvLevel(3)">Lv.3 入力/音声</button>
           </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
             <select id="convSourceMode" onchange="loadNextConvQuestion()">
-              <option value="mix">出題: ミックス（定番＋単語連動）</option>
-              <option value="fixed">出題: 定番＆追加問題のみ</option>
+              <option value="mix">出題: ミックス</option>
+              <option value="fixed">出題: 定番＆追加のみ</option>
               <option value="vocab">出題: 単語連動のみ</option>
             </select>
             <select id="convVocabRank" onchange="loadNextConvQuestion()">
-              <option value="all">単語範囲: 全レベル</option>
-              <option value="1">Rank1: 最重要1000語</option>
-              <option value="2">Rank2: 高校標準1500語</option>
-              <option value="3">Rank3: 高校応用1500語+</option>
+              <option value="all">単語: 全レベル</option>
+              <option value="1">Rank1: 最重要1000</option>
+              <option value="2">Rank2: 標準1500</option>
+              <option value="3">Rank3: 応用1500+</option>
             </select>
           </div>
           <select id="patternFilter" onchange="loadNextConvQuestion()">
@@ -511,39 +167,26 @@
           </select>
         </div>
 
-        <div class="card" id="convQuizCard">
+        <div class="card">
           <div class="quiz-meta">
-            <div>
-              <span class="tag" id="convPatternTag">パターン1</span>
-              <span class="tag accent" id="convModeTag" style="margin-left:4px;">定番</span>
-            </div>
+            <div><span class="tag" id="convPatternTag">パターン1</span><span class="tag accent" id="convModeTag" style="margin-left:4px;">定番</span></div>
             <span id="convWordCountTag">5語</span>
           </div>
           <div class="ja-prompt" id="convJaPrompt">読み込み中...</div>
-
-          <!-- Lv1 -->
           <div id="lv1Area" style="display:none;">
             <div class="sentence-box" id="lv1SentenceBox"></div>
-            <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">
-              空欄に入る単語を5択から選んでください（空欄タップで取消）
-            </div>
+            <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">空欄に入る単語を5択から選んでください（空欄タップで取消）</div>
             <div class="choices-grid" id="lv1Choices"></div>
           </div>
-
-          <!-- Lv2 -->
           <div id="lv2Area" style="display:none;">
             <div class="answer-tray" id="lv2Tray"></div>
-            <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">
-              正しい順番にタップしてください（ダミー単語が含まれます）
-            </div>
+            <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">正しい順番にタップしてください（ダミー単語あり）</div>
             <div class="word-bank" id="lv2Bank"></div>
             <div style="display:flex; gap:8px;">
               <button class="btn btn-outline btn-sm" onclick="resetLv2()">やり直す</button>
               <button class="btn btn-primary" onclick="checkLv2()">答え合わせ</button>
             </div>
           </div>
-
-          <!-- Lv3 -->
           <div id="lv3Area" style="display:none;">
             <textarea id="lv3Input" rows="2" placeholder="ここに英語を入力、または音声入力..."></textarea>
             <div class="voice-row">
@@ -553,42 +196,32 @@
             <div class="hint-box" id="lv3HintBox" style="display:none;"></div>
             <button class="btn btn-primary" style="margin-top:6px;" onclick="checkLv3()">答え合わせ</button>
           </div>
-
-          <!-- Feedback -->
           <div class="feedback-box" id="convFeedback">
             <div id="convFeedbackTitle" style="font-weight:700;"></div>
-            <div class="feedback-answer">
-              <span id="convCorrectEn"></span>
-              <button class="speak-btn" onclick="speakCurrentConv()">🔊 聞く</button>
-            </div>
+            <div class="feedback-answer"><span id="convCorrectEn"></span><button class="speak-btn" onclick="speakCurrentConv()">🔊 聞く</button></div>
             <div id="convVocabTip" style="font-size:0.82rem; margin-bottom:10px;"></div>
             <button class="btn btn-primary" onclick="loadNextConvQuestion()">次の問題へ →</button>
           </div>
         </div>
       </section>
 
-      <!-- VOCABULARY VIEW -->
       <section id="view-vocab" class="view">
         <div class="pill-group">
           <button class="pill accent active" id="vocabTabQuiz" onclick="setVocabMode('quiz')">📝 4択クイズ</button>
           <button class="pill accent" id="vocabTabList" onclick="setVocabMode('list')">📖 単語検索・一覧</button>
         </div>
-
         <div id="vocabQuizArea" class="card">
           <div style="margin-bottom:10px;">
             <select id="vocabRankFilter" onchange="loadNextVocabQuiz()">
               <option value="all">出題範囲: 全単語（約4,500語）</option>
               <option value="1">Rank 1: 最重要・基礎（〜1,000語）</option>
               <option value="2">Rank 2: 高校標準（1,001〜2,500語）</option>
-              <option value="3">Rank 3: 高校応用・難関（2,501語〜）</option>
+              <option value="3">Rank 3: 高校応用（2,501語〜）</option>
               <option value="missed">復習: 間違えた単語</option>
             </select>
           </div>
           <div class="quiz-meta">
-            <div>
-              <span class="tag accent" id="vocabPosTag">動詞</span>
-              <span class="tag" id="vocabRankTag" style="margin-left:4px;">Rank 1</span>
-            </div>
+            <div><span class="tag accent" id="vocabPosTag">動詞</span><span class="tag" id="vocabRankTag" style="margin-left:4px;">Rank 1</span></div>
             <span id="vocabScoreTag">正解 0 / 0</span>
           </div>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0 14px;">
@@ -602,15 +235,11 @@
             <button class="btn btn-accent" onclick="loadNextVocabQuiz()">次の単語へ →</button>
           </div>
         </div>
-
         <div id="vocabListArea" class="card" style="display:none;">
           <div style="display:flex; gap:8px; margin-bottom:10px;">
             <input type="text" id="vocabSearchInput" placeholder="英語または日本語で検索..." oninput="vocabPage=1; renderVocabList()" />
-            <select id="vocabListRank" style="width:125px; flex-shrink:0;" onchange="vocabPage=1; renderVocabList()">
-              <option value="all">全ランク</option>
-              <option value="1">Rank 1</option>
-              <option value="2">Rank 2</option>
-              <option value="3">Rank 3</option>
+            <select id="vocabListRank" style="width:115px; flex-shrink:0;" onchange="vocabPage=1; renderVocabList()">
+              <option value="all">全ランク</option><option value="1">Rank 1</option><option value="2">Rank 2</option><option value="3">Rank 3</option>
             </select>
           </div>
           <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;" id="vocabListCountInfo"></div>
@@ -623,7 +252,6 @@
         </div>
       </section>
 
-      <!-- MANAGE / ADD VIEW -->
       <section id="view-manage" class="view">
         <div class="card">
           <p class="section-title">➕ 「練習したい英会話」を追加</p>
@@ -637,647 +265,26 @@
               <option value="5">5. 私は、AがBしたのはCだからだと思います</option>
             </select>
           </div>
-          <div class="form-group">
-            <label>日本語の問題文</label>
-            <input type="text" id="addJa" placeholder="例：私はあなたのアドバイスを受け入れます。" />
-          </div>
+          <div class="form-group"><label>日本語の問題文</label><input type="text" id="addJa" placeholder="例：私はあなたのアドバイスを受け入れます。" /></div>
           <div class="form-group">
             <label>英語の正解文（10語以内推奨）</label>
             <input type="text" id="addEn" placeholder="例：I accept your advice." oninput="updateAddWordPreview()" />
             <div class="word-count-msg" id="addWordCountMsg">単語数: 0語</div>
           </div>
           <div class="form-group" id="addBlankSelectorGroup" style="display:none;">
-            <label>Lv.1の穴埋めにする単語を1〜2個タップ（未選択なら自動）</label>
+            <label>Lv.1の穴埋め単語を1〜2個タップ（未選択なら自動）</label>
             <div class="word-bank" id="addBlankTokens" style="justify-content:flex-start; margin-bottom:0;"></div>
           </div>
           <button class="btn btn-primary" onclick="addConversation()">この問題を追加する</button>
         </div>
-
         <div class="card">
-          <p class="section-title">📥 自作英単語リストを一括追加（任意）</p>
-          <p style="font-size:0.78rem; color:var(--muted); margin:0 0 8px;">
-            「英単語,日本語訳」またはタブ区切りで複数行貼り付けて追加できます。
-          </p>
+          <p class="section-title">📥 自作英単語リストを一括追加</p>
           <textarea id="bulkVocabInput" rows="3" placeholder="ubiquitous,いたるところにある&#10;resilient,回復力のある"></textarea>
           <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="importBulkVocab()">単語を追加する</button>
         </div>
-
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <p class="section-title" style="margin:0;">📋 定番・追加済みフレーズ（<span id="totalConvCount">0</span>問）</p>
+            <p class="section-title" style="margin:0;">📋 定番・追加済み（<span id="totalConvCount">0</span>問）</p>
             <button class="btn btn-outline btn-sm" onclick="resetToDefaultData()">初期値に戻す</button>
           </div>
-          <div id="manageListContainer"></div>
-        </div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-view="home" onclick="switchView('home')">
-        <span class="ico">🏠</span><span>ホーム</span>
-      </button>
-      <button class="nav-btn" data-view="conv" onclick="switchView('conv')">
-        <span class="ico">🗣️</span><span>英会話</span>
-      </button>
-      <button class="nav-btn" data-view="vocab" onclick="switchView('vocab')">
-        <span class="ico">📘</span><span>英単語</span>
-      </button>
-      <button class="nav-btn" data-view="manage" onclick="switchView('manage')">
-        <span class="ico">➕</span><span>問題管理</span>
-      </button>
-    </nav>
-  </div>
-
-  <script>
-    // ==========================================
-    // 1. 初期単語・厳選された自然な定番会話フレーズ（35問・すべて10語以内）
-    // ==========================================
-    const SEED_WORDS = [
-      { word: "accept", pos: "動詞", meaning: "受け入れる", fullMeaning: "受け入れる、承諾する", rank: 1, convReady: true, canTakeIt: true },
-      { word: "ignore", pos: "動詞", meaning: "無視する", fullMeaning: "無視する、知らん顔をする", rank: 1, convReady: true, canTakeIt: true },
-      { word: "trust", pos: "動詞", meaning: "信頼する", fullMeaning: "信頼する、信用する", rank: 1, convReady: true, canTakeIt: true },
-      { word: "avoid", pos: "動詞", meaning: "避ける", fullMeaning: "避ける、回避する", rank: 1, convReady: true, canTakeIt: true },
-      { word: "improve", pos: "動詞", meaning: "向上させる", fullMeaning: "向上させる、改善する", rank: 1, convReady: true, canTakeIt: true },
-      { word: "refuse", pos: "動詞", meaning: "断る", fullMeaning: "断る、拒否する", rank: 1, convReady: true, canTakeIt: true },
-      { word: "achieve", pos: "動詞", meaning: "達成する", fullMeaning: "達成する、成し遂げる", rank: 1, convReady: true, canTakeIt: true },
-      { word: "cancel", pos: "動詞", meaning: "中止する", fullMeaning: "キャンセルする、中止する", rank: 1, convReady: true, canTakeIt: true },
-      { word: "succeed", pos: "動詞", meaning: "成功する", fullMeaning: "成功する、うまくいく", rank: 1, convReady: false, canTakeIt: false },
-      { word: "prepare", pos: "動詞", meaning: "準備する", fullMeaning: "準備する、用意する", rank: 1, convReady: true, canTakeIt: true },
-      { word: "fail", pos: "動詞", meaning: "失敗する", fullMeaning: "失敗する、落ちる", rank: 1, convReady: false, canTakeIt: false },
-      { word: "focus", pos: "動詞", meaning: "集中する", fullMeaning: "集中する、焦点を合わせる", rank: 1, convReady: false, canTakeIt: false },
-      { word: "hesitate", pos: "動詞", meaning: "ためらう", fullMeaning: "ためらう、躊躇する", rank: 2, convReady: false, canTakeIt: false },
-      { word: "complain", pos: "動詞", meaning: "不満を言う", fullMeaning: "不満を言う、文句を言う", rank: 2, convReady: false, canTakeIt: false },
-      { word: "regret", pos: "動詞", meaning: "後悔する", fullMeaning: "後悔する、残念に思う", rank: 2, convReady: true, canTakeIt: true },
-      { word: "solve", pos: "動詞", meaning: "解決する", fullMeaning: "解決する、解く", rank: 1, convReady: true, canTakeIt: true },
-      { word: "cooperate", pos: "動詞", meaning: "協力する", fullMeaning: "協力する、協調する", rank: 2, convReady: false, canTakeIt: false },
-      { word: "important", pos: "形容詞", meaning: "重要な", fullMeaning: "重要な、大切な", rank: 1, convReady: true, canTakeIt: false },
-      { word: "difficult", pos: "形容詞", meaning: "難しい", fullMeaning: "難しい、困難な", rank: 1, convReady: true, canTakeIt: false },
-      { word: "risky", pos: "形容詞", meaning: "危険な", fullMeaning: "危険な、リスクのある", rank: 2, convReady: true, canTakeIt: false }
-    ];
-
-    const DEFAULT_CONVERSATIONS = [
-      // 1. 私はAします・しません
-      { id: 1, pattern: 1, ja: "私はあなたの親切な申し出を受け入れます。", en: "I accept your kind offer.", blanks: ["accept"] },
-      { id: 2, pattern: 1, ja: "私は重要なルールを無視しません。", en: "I don't ignore important rules.", blanks: ["ignore", "important"] },
-      { id: 3, pattern: 1, ja: "私はいつも親友を信頼しています。", en: "I always trust my best friend.", blanks: ["trust"] },
-      { id: 4, pattern: 1, ja: "私は難しい仕事を避けません。", en: "I don't avoid difficult tasks.", blanks: ["avoid", "difficult"] },
-      { id: 5, pattern: 1, ja: "私は毎日英語を練習します。", en: "I practice English every day.", blanks: ["practice"] },
-      { id: 6, pattern: 1, ja: "私は自分の健康に気をつけます。", en: "I take care of my health.", blanks: ["care", "health"] },
-      { id: 7, pattern: 1, ja: "私は嘘をつきません。", en: "I don't tell a lie.", blanks: ["tell", "lie"] },
-
-      // 2. AはBしました・しませんでした
-      { id: 8, pattern: 2, ja: "彼女は英語のスキルを向上させました。", en: "She improved her English skills.", blanks: ["improved"] },
-      { id: 9, pattern: 2, ja: "彼はその招待を断りませんでした。", en: "He didn't refuse the invitation.", blanks: ["refuse"] },
-      { id: 10, pattern: 2, ja: "彼らは大きな目標を達成しました。", en: "They achieved their big goal.", blanks: ["achieved"] },
-      { id: 11, pattern: 2, ja: "トムは旅行をキャンセルしませんでした。", en: "Tom didn't cancel his trip.", blanks: ["cancel"] },
-      { id: 12, pattern: 2, ja: "私たちはその問題を解決しました。", en: "We solved the problem together.", blanks: ["solved"] },
-      { id: 13, pattern: 2, ja: "彼女はその試合に勝ちませんでした。", en: "She didn't win the game.", blanks: ["win"] },
-      { id: 14, pattern: 2, ja: "彼らは新しい計画を準備しました。", en: "They prepared a new plan.", blanks: ["prepared"] },
-
-      // 3. AがBしたのでCになりました・しなかったのでなりませんでした
-      { id: 15, pattern: 3, ja: "彼は一生懸命練習したので、成功しました。", en: "He practiced hard, so he succeeded.", blanks: ["so", "succeeded"] },
-      { id: 16, pattern: 3, ja: "彼女は準備しなかったので、失敗しました。", en: "She didn't prepare, so she failed.", blanks: ["prepare", "failed"] },
-      { id: 17, pattern: 3, ja: "私がよく集中したので、勝ちました。", en: "I focused well, so I won.", blanks: ["focused"] },
-      { id: 18, pattern: 3, ja: "彼は急がなかったので、電車を逃しました。", en: "He didn't hurry, so he missed the train.", blanks: ["hurry", "missed"] },
-      { id: 19, pattern: 3, ja: "雨が降ったので、試合は中止になりました。", en: "It rained, so the game was canceled.", blanks: ["so", "canceled"] },
-      { id: 20, pattern: 3, ja: "彼が謝らなかったので、彼女は怒りました。", en: "He didn't apologize, so she got angry.", blanks: ["apologize", "angry"] },
-      { id: 21, pattern: 3, ja: "私たちが協力したので、作業が早く終わりました。", en: "We cooperated, so we finished early.", blanks: ["cooperated", "finished"] },
-
-      // 4. AがBしたのはCだからだと思います
-      { id: 22, pattern: 4, ja: "彼がためらったのは、それが危険だったからだと思います。", en: "Maybe he hesitated because it was risky.", blanks: ["hesitated", "risky"] },
-      { id: 23, pattern: 4, ja: "彼女が不満を言ったのは、疲れていたからだと思います。", en: "I guess she complained because she was tired.", blanks: ["complained", "because"] },
-      { id: 24, pattern: 4, ja: "彼らが早く帰ったのは、雨が降ったからだと思います。", en: "Maybe they left early because it rained.", blanks: ["Maybe", "because"] },
-      { id: 25, pattern: 4, ja: "彼がそれを後悔したのは、失敗したからだと思います。", en: "I guess he regretted it because he failed.", blanks: ["regretted", "failed"] },
-      { id: 26, pattern: 4, ja: "彼女が笑ったのは、その話が面白かったからだと思います。", en: "Maybe she laughed because it was funny.", blanks: ["laughed", "because"] },
-      { id: 27, pattern: 4, ja: "彼が黙っていたのは、緊張していたからだと思います。", en: "I guess he stayed quiet because he was nervous.", blanks: ["quiet", "nervous"] },
-
-      // 5. 私は、AがBしたのはCだからだと思います
-      { id: 28, pattern: 5, ja: "私は、彼が成功したのは一生懸命働いたからだと思います。", en: "I think he succeeded because he worked hard.", blanks: ["think", "succeeded"] },
-      { id: 29, pattern: 5, ja: "私は、彼女が断ったのは忙しかったからだと思います。", en: "I think she refused because she was busy.", blanks: ["refused", "because"] },
-      { id: 30, pattern: 5, ja: "私は、彼らが彼を信頼したのは彼が助けたからだと思います。", en: "I think they trusted him because he helped.", blanks: ["trusted"] },
-      { id: 31, pattern: 5, ja: "私は、私たちが解決できたのは協力したからだと思います。", en: "I think we solved it because we cooperated.", blanks: ["solved", "cooperated"] },
-      { id: 32, pattern: 5, ja: "私は、彼女が遅れたのは道が混んでいたからだと思います。", en: "I think she was late because of heavy traffic.", blanks: ["late", "traffic"] },
-      { id: 33, pattern: 5, ja: "私は、彼がその仕事を辞めたのは退屈だったからだと思います。", en: "I think he quit because the job was boring.", blanks: ["quit", "boring"] },
-      { id: 34, pattern: 5, ja: "私は、彼らが賛成したのは良い計画だったからだと思います。", en: "I think they agreed because it was good.", blanks: ["agreed", "because"] },
-      { id: 35, pattern: 5, ja: "私は、彼女が合格したのは毎日勉強したからだと思います。", en: "I think she passed because she studied daily.", blanks: ["passed", "daily"] }
-    ];
-
-    const PATTERN_NAMES = {
-      1: "1. 私はAします・しません",
-      2: "2. AはBしました・しませんでした",
-      3: "3. AがBしたのでCに〜",
-      4: "4. AがBしたのはCだからだ",
-      5: "5. 私は、AがBしたのはC〜"
-    };
-
-    const STORAGE_KEY = "sakutto_eikaiwa_conv_v3";
-    const MISSED_KEY = "sakutto_eikaiwa_missed_v2";
-    const IDB_NAME = "SakuttoEikaiwaDB";
-    const IDB_STORE = "vocabStore";
-    const IDB_KEY = "vocab_4500_v2";
-
-    // ==========================================
-    // 2. 状態変数
-    // ==========================================
-    let vocabList = [...SEED_WORDS];
-    let convReadyVerbs = [];
-    let convReadyAdjs = [];
-    let missedWordsSet = new Set(JSON.parse(localStorage.getItem(MISSED_KEY) || "[]"));
-
-    let conversations = loadConversations();
-    let streak = 0;
-    let convLevel = 1;
-    let currentConv = null;
-    let convAnswered = false;
-
-    let lv1Tokens = [], lv1BlankIndices = [], lv1Answers = [], lv1ActiveSlot = 0, lv1ChoiceUsed = [];
-    let lv2CorrectWords = [], lv2BankItems = [], lv2SelectedIds = [];
-    let recognition = null, isListening = false;
-
-    let currentVocabQuiz = null, vocabAnswered = false, vocabTotal = 0, vocabCorrect = 0;
-    let vocabPage = 1;
-    const VOCAB_PAGE_SIZE = 40;
-    let addSelectedBlanks = [];
-
-    // ==========================================
-    // 3. IndexedDB ＆ 高精度辞書クリーニング
-    // ==========================================
-    function openVocabDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function getCachedVocab() {
-      try {
-        const db = await openVocabDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, "readonly");
-          const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        });
-      } catch { return null; }
-    }
-
-    async function setCachedVocab(list) {
-      try {
-        const db = await openVocabDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).put(list, IDB_KEY);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        });
-      } catch {}
-    }
-
-    function applyVocabList(list) {
-      vocabList = list;
-      convReadyVerbs = vocabList.filter(v => v.pos === "動詞" && v.convReady && v.canTakeIt);
-      convReadyAdjs = vocabList.filter(v => v.pos === "形容詞" && v.convReady);
-      document.getElementById("vocabCountBadge").textContent = `📘 ${vocabList.length.toLocaleString()}語`;
-      renderVocabList();
-    }
-
-    function parseEJDictMeaning(rawMeaning) {
-      const cleaned = rawMeaning.trim();
-      const hasVerb = cleaned.includes("{動}") || cleaned.includes("〈動〉");
-      const hasAdj = cleaned.includes("{形}");
-      const hasNoun = cleaned.includes("{名}") || cleaned.includes("〈C〉") || cleaned.includes("〈U〉");
-      const hasAdv = cleaned.includes("{副}");
-
-      let pos = "その他";
-      if (hasVerb && !hasNoun) pos = "動詞";
-      else if (hasAdj && !hasNoun) pos = "形容詞";
-      else if (hasNoun) pos = "名詞";
-      else if (hasVerb) pos = "動詞";
-      else if (hasAdj) pos = "形容詞";
-      else if (hasAdv) pos = "副詞";
-
-      // 最初の主要な意味を抜き出し、記号・カッコ注釈を徹底除去
-      let firstPart = cleaned
-        .replace(/\{[^}]+\}|〈[^〉]+〉|《[^》]+》|\[[^\]]+\]/g, "")
-        .split(/[;/]/)[0]
-        .trim();
-
-      // 他動詞（「〜を…する」の記述がある）かどうか
-      const canTakeIt = hasVerb && /(…|〜)?を/.test(firstPart);
-
-      let short = firstPart
-        .replace(/\([^)]*\)|（[^）]*）/g, "")
-        .replace(/[『』「」"']/g, "")
-        .replace(/^[=＝・…〜～,\s]+/, "")
-        .replace(/^[をにとがでへ]+/, "")
-        .trim();
-
-      if (short.includes("、")) short = short.split("、")[0].trim();
-      if (short.includes(",")) short = short.split(",")[0].trim();
-      short = short.replace(/^[をにとがでへ]+/, "").trim();
-
-      if (!short) short = cleaned.replace(/\{[^}]+\}/g, "").slice(0, 18).trim();
-
-      if (pos === "その他") {
-        if (/(する|る)$/.test(short) && !/(ある|いる|なる)$/.test(short)) pos = "動詞";
-        else if (/(な|い|的)$/.test(short)) pos = "形容詞";
-        else pos = "名詞";
-      }
-
-      // 会話自動生成に使って自然かどうかの厳格チェック
-      const noJunk = short.length >= 2 && short.length <= 14 && !/[…〜～()（）『』=A-Za-z0-9]/.test(short);
-      let convReady = false;
-      if (noJunk) {
-        if (pos === "動詞" && hasVerb && canTakeIt && /(る|う|く|ぐ|す|つ|ぬ|ぶ|む)$/.test(short)) {
-          convReady = true;
-        } else if (pos === "形容詞" && hasAdj && /(い|な)$/.test(short) && !/ない$/.test(short)) {
-          convReady = true;
-        }
-      }
-
-      return { pos, short, full: cleaned, convReady, canTakeIt };
-    }
-
-    async function fetchFullVocabulary(forceReload = false) {
-      const titleEl = document.getElementById("dictStatusTitle");
-      const subEl = document.getElementById("dictStatusSub");
-      const fillEl = document.getElementById("dictProgressFill");
-      const wrapEl = document.getElementById("dictProgressWrap");
-      const reloadBtn = document.getElementById("dictReloadBtn");
-
-      if (!forceReload) {
-        const cached = await getCachedVocab();
-        if (cached && cached.length >= 3000) {
-          applyVocabList(cached);
-          titleEl.textContent = `✅ ${cached.length.toLocaleString()}語の英単語を搭載済み`;
-          subEl.textContent = "高校基礎〜応用まで、オフラインでも即座に練習できます。";
-          fillEl.style.width = "100%";
-          wrapEl.style.display = "none";
-          return;
-        }
-      }
-
-      reloadBtn.style.display = "none";
-      wrapEl.style.display = "block";
-      fillEl.style.width = "8%";
-      titleEl.textContent = "⏳ 英単語データ（約4,500語）を整備中...";
-      subEl.textContent = "重要語リストと英和辞書を読み込んでいます...";
-
-      try {
-        const [oxRes, g10kRes] = await Promise.all([
-          fetch("https://raw.githubusercontent.com/sapbmw/The-Oxford-3000/master/The_Oxford_3000.txt"),
-          fetch("https://raw.githubusercontent.com/first20hours/google-10000-english/master/google-10000-english-usa-no-swears.txt")
-        ]);
-        if (!oxRes.ok || !g10kRes.ok) throw new Error("語彙リスト取得失敗");
-
-        const oxWords = (await oxRes.text()).split(/\r?\n/).map(w => w.trim().toLowerCase()).filter(w => /^[a-z]{2,16}$/.test(w));
-        const g10kWords = (await g10kRes.text()).split(/\r?\n/).map(w => w.trim().toLowerCase()).filter(w => /^[a-z]{3,16}$/.test(w));
-
-        fillEl.style.width = "25%";
-        subEl.textContent = "英和辞書（A〜Z）をダウンロード中...";
-
-        const letters = "abcdefghijklmnopqrstuvwxyz".split("");
-        let completed = 0;
-        const dictMap = new Map();
-
-        await Promise.all(letters.map(async (ch) => {
-          const res = await fetch(`https://raw.githubusercontent.com/kujirahand/EJDict/master/src/${ch}.txt`);
-          if (res.ok) {
-            const text = await res.text();
-            text.split(/\r?\n/).forEach(line => {
-              const tabIdx = line.indexOf("\t");
-              if (tabIdx > 0) {
-                const keysPart = line.slice(0, tabIdx);
-                const valPart = line.slice(tabIdx + 1).trim();
-                keysPart.split(",").forEach(k => {
-                  const cleanKey = k.trim().toLowerCase();
-                  if (cleanKey && !dictMap.has(cleanKey)) dictMap.set(cleanKey, valPart);
-                });
-              }
-            });
-          }
-          completed++;
-          fillEl.style.width = `${25 + Math.round((completed / 26) * 65)}%`;
-        }));
-
-        subEl.textContent = "4,500語のデータを構築中...";
-        const result = [];
-        const seen = new Set();
-
-        SEED_WORDS.forEach(s => { seen.add(s.word); result.push(s); });
-
-        const addWordEntry = (word, rank) => {
-          if (seen.has(word)) return false;
-          const rawM = dictMap.get(word);
-          if (!rawM) return false;
-          if (/^=/.test(rawM) || /の(過去形|過去分詞|現在分詞|複数形|比較級|最上級)$/.test(rawM)) return false;
-
-          const parsed = parseEJDictMeaning(rawM);
-          if (!parsed.short || parsed.short.length < 1) return false;
-
-          seen.add(word);
-          result.push({
-            word,
-            pos: parsed.pos,
-            meaning: parsed.short,
-            fullMeaning: parsed.full,
-            rank,
-            convReady: parsed.convReady,
-            canTakeIt: parsed.canTakeIt
-          });
-          return true;
-        };
-
-        oxWords.forEach((w, idx) => addWordEntry(w, idx < 1000 ? 1 : 2));
-        for (let i = 0; i < g10kWords.length && result.length < 4500; i++) {
-          const rank = result.length < 1000 ? 1 : (result.length < 2500 ? 2 : 3);
-          addWordEntry(g10kWords[i], rank);
-        }
-
-        fillEl.style.width = "100%";
-        await setCachedVocab(result);
-        applyVocabList(result);
-
-        titleEl.textContent = `✅ ${result.length.toLocaleString()}語の英単語を搭載完了！`;
-        subEl.textContent = "端末に保存済み。次回からオフラインでもすぐに使えます。";
-        setTimeout(() => { wrapEl.style.display = "none"; }, 800);
-      } catch (err) {
-        console.error(err);
-        titleEl.textContent = "⚠️ 単語データの取得に失敗しました";
-        subEl.textContent = "通信環境をご確認のうえ「再取得」を押してください。";
-        reloadBtn.style.display = "inline-flex";
-      }
-    }
-
-    // ==========================================
-    // 4. 自然な日本語変換付き・単語連動ジェネレーター
-    // ==========================================
-    function formatAdjJa(m, form) {
-      // form: 'desu' | 'ja_nai' | 'katta' | 'kunakatta'
-      if (m.endsWith("い")) {
-        const stem = m.slice(0, -1);
-        if (form === "desu") return m + "です";
-        if (form === "ja_nai") return stem + "くないです";
-        if (form === "katta") return stem + "かったです";
-        if (form === "kunakatta") return stem + "くなかったです";
-        if (form === "deshita") return m + "でした";
-      } else if (m.endsWith("な")) {
-        const stem = m.slice(0, -1);
-        if (form === "desu") return stem + "です";
-        if (form === "ja_nai") return stem + "ではないです";
-        if (form === "katta" || form === "deshita") return stem + "でした";
-        if (form === "kunakatta") return stem + "ではありませんでした";
-      }
-      return m;
-    }
-
-    function generateDynamicConvQuestion(patternFilter, rankFilter) {
-      const targetPattern = patternFilter === "all"
-        ? (Math.floor(Math.random() * 5) + 1)
-        : Number(patternFilter);
-
-      const rankNum = rankFilter === "all" ? null : Number(rankFilter);
-      const filterRank = (arr) => {
-        const f = rankNum ? arr.filter(x => x.rank === rankNum) : arr;
-        return f.length > 0 ? f : arr;
-      };
-
-      const useVerb = convReadyVerbs.length > 0 && (Math.random() < 0.6 || convReadyAdjs.length === 0);
-
-      if (useVerb) {
-        const pool = filterRank(convReadyVerbs);
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        const w = pick.word;
-        const m = pick.meaning; // 例: 受け入れる / 改善する
-
-        const templates = {
-          1: [
-            { en: `I will ${w} it today.`, ja: `私は今日、それを${m}つもりです。`, b: [w] },
-            { en: `I don't ${w} such things.`, ja: `私はそのようなことを${m}ことはありません。`, b: [w] }
-          ],
-          2: [
-            { en: `He tried to ${w} it yesterday.`, ja: `彼は昨日、それを${m}ように努めました。`, b: [w] },
-            { en: `She couldn't ${w} it yesterday.`, ja: `彼女は昨日、それを${m}ことができませんでした。`, b: [w] }
-          ],
-          3: [
-            { en: `He practiced, so he could ${w} it.`, ja: `彼は練習したので、それを${m}ことができました。`, b: ["so", w] },
-            { en: `She didn't try, so she couldn't ${w} it.`, ja: `彼女は試さなかったので、それを${m}ことができませんでした。`, b: ["so", w] }
-          ],
-          4: [
-            { en: `Maybe he will ${w} it because it helps.`, ja: `彼がそれを${m}のは、役に立つからだと思います。`, b: [w, "because"] },
-            { en: `I guess she couldn't ${w} it because she hesitated.`, ja: `彼女がそれを${m}ことができたかったのは、ためらったからだと思います。`, b: [w] }
-          ],
-          5: [
-            { en: `I think he will ${w} it because it matters.`, ja: `私は、彼がそれを${m}のは大切だからだと思います。`, b: ["think", w] },
-            { en: `I think she didn't ${w} it because she waited.`, ja: `私は、彼女がそれを${m}つもりにならなかったのは待ったからだと思います。`, b: [w, "because"] }
-          ]
-        };
-        // パターン4の誤字修正版
-        templates[4][1].ja = `彼女がそれを${m}ことができないのは、ためらったからだと思います。`;
-        templates[4][1].en = `I guess she can't ${w} it because she hesitates.`;
-
-        const list = templates[targetPattern];
-        const chosen = list[Math.floor(Math.random() * list.length)];
-        return { id: "dyn_" + Date.now(), pattern: targetPattern, ja: chosen.ja, en: chosen.en, blanks: chosen.b, isDynamic: true, targetVocab: pick };
-      }
-
-      if (convReadyAdjs.length > 0) {
-        const pool = filterRank(convReadyAdjs);
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        const w = pick.word;
-        const m = pick.meaning;
-
-        const templates = {
-          1: [
-            { en: `I think it is very ${w}.`, ja: `私はそれがとても${formatAdjJa(m, "desu")}と思います。`, b: [w] },
-            { en: `I know it is not ${w}.`, ja: `私はそれが${formatAdjJa(m, "ja_nai")}と知っています。`, b: [w] }
-          ],
-          2: [
-            { en: `The plan was really ${w}.`, ja: `その計画は本当に${formatAdjJa(m, "katta")}。`, b: [w] },
-            { en: `The result wasn't ${w} at all.`, ja: `その結果は全く${formatAdjJa(m, "kunakatta")}。`, b: [w] }
-          ],
-          3: [
-            { en: `He worked hard, so it became ${w}.`, ja: `彼が努力したので、それは${m.endsWith("な") ? m.slice(0,-1)+"に" : m.slice(0,-1)+"く"}なりました。`, b: ["so", w] },
-            { en: `She didn't act, so it stayed ${w}.`, ja: `彼女は行動しなかったので、それは${m.endsWith("な") ? m.slice(0,-1)+"な" : m}ままになりました。`, b: [w] }
-          ],
-          4: [
-            { en: `Maybe it was ${w} because they prepared well.`, ja: `それが${formatAdjJa(m, "katta")}のは、よく準備したからだと思います。`, b: [w, "because"] },
-            { en: `I guess it seemed ${w} because he smiled.`, ja: `それが${m.endsWith("な") ? m.slice(0,-1)+"に" : m.slice(0,-1)+"く"}見えたのは、彼が微笑んだからだと思います。`, b: [w] }
-          ],
-          5: [
-            { en: `I think it is ${w} because everyone agrees.`, ja: `私は、それが${formatAdjJa(m, "desu")}と皆が賛成するからだと思います。`, b: ["think", w] },
-            { en: `I think it wasn't ${w} because nothing changed.`, ja: `私は、それが${formatAdjJa(m, "kunakatta")}のは何も変わらなかったからだと思います。`, b: [w, "because"] }
-          ]
-        };
-        // パターン5-1の日本語をさらに自然に
-        templates[5][0].ja = `私は、それが${formatAdjJa(m, "desu")}と感じるのは皆が賛成するからだと思います。`;
-
-        const list = templates[targetPattern];
-        const chosen = list[Math.floor(Math.random() * list.length)];
-        return { id: "dyn_" + Date.now(), pattern: targetPattern, ja: chosen.ja, en: chosen.en, blanks: chosen.b, isDynamic: true, targetVocab: pick };
-      }
-
-      return null;
-    }
-
-    // ==========================================
-    // 5. 共通・ユーティリティ
-    // ==========================================
-    function loadConversations() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch {}
-      return JSON.parse(JSON.stringify(DEFAULT_CONVERSATIONS));
-    }
-
-    function saveConversations() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(conversations));
-    }
-
-    function switchView(viewName) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + viewName).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
-
-      if (viewName === "conv" && !currentConv) loadNextConvQuestion();
-      else if (viewName === "vocab") {
-        if (!currentVocabQuiz) loadNextVocabQuiz();
-        renderVocabList();
-      } else if (viewName === "manage") renderManageList();
-    }
-
-    function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-US";
-      utter.rate = 0.92;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function updateStreak(isCorrect) {
-      streak = isCorrect ? streak + 1 : 0;
-      document.getElementById("streakBadge").textContent = `🔥 ${streak}`;
-    }
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function tokenizeSentence(sentence) {
-      return sentence.trim().split(/\s+/).filter(Boolean).map(raw => {
-        const match = raw.match(/^([A-Za-z0-9'’-]+)([.,!?]*)$/);
-        return match ? { raw, clean: match[1], punct: match[2] || "" } : { raw, clean: raw.replace(/[.,!?]/g, ""), punct: "" };
-      });
-    }
-
-    function normalizeForCompare(str) {
-      return str.toLowerCase().replace(/[.,!?"]/g, "").replace(/’/g, "'")
-        .replace(/\bdon't\b/g, "do not").replace(/\bdidn't\b/g, "did not")
-        .replace(/\bdoesn't\b/g, "does not").replace(/\bcan't\b/g, "cannot")
-        .replace(/\bcouldn't\b/g, "could not").replace(/\bwasn't\b/g, "was not")
-        .replace(/\bwon't\b/g, "will not").replace(/\bi'm\b/g, "i am")
-        .replace(/\bit's\b/g, "it is").replace(/\s+/g, " ").trim();
-    }
-
-    function getRandomDummyWords(count, excludeSet) {
-      const pool = (convReadyVerbs.length + convReadyAdjs.length > 20)
-        ? [...convReadyVerbs, ...convReadyAdjs]
-        : vocabList;
-      const dummies = [];
-      for (let i = 0; i < 60 && dummies.length < count; i++) {
-        const w = pool[Math.floor(Math.random() * pool.length)].word;
-        if (!excludeSet.has(w.toLowerCase())) {
-          dummies.push(w);
-          excludeSet.add(w.toLowerCase());
-        }
-      }
-      return dummies;
-    }
-
-    // ==========================================
-    // 6. 英会話クイズロジック（Lv.1〜3）
-    // ==========================================
-    function setConvLevel(lvl) {
-      convLevel = lvl;
-      document.querySelectorAll("#levelPills .pill").forEach((el, idx) => el.classList.toggle("active", idx + 1 === lvl));
-      loadNextConvQuestion();
-    }
-
-    function loadNextConvQuestion() {
-      stopVoiceIfActive();
-      const sourceMode = document.getElementById("convSourceMode").value;
-      const patternFilter = document.getElementById("patternFilter").value;
-      const rankFilter = document.getElementById("convVocabRank").value;
-
-      // ミックス時は自然な定番フレーズを6割、単語連動を4割で出題
-      const tryDynamic = sourceMode === "vocab" || (sourceMode === "mix" && Math.random() < 0.45);
-      let nextQ = tryDynamic ? generateDynamicConvQuestion(patternFilter, rankFilter) : null;
-
-      if (!nextQ) {
-        let pool = patternFilter === "all"
-          ? conversations
-          : conversations.filter(c => String(c.pattern) === String(patternFilter));
-        if (pool.length === 0) pool = conversations;
-        const candidates = pool.length > 1 && currentConv ? pool.filter(c => c.id !== currentConv.id) : pool;
-        nextQ = candidates[Math.floor(Math.random() * candidates.length)];
-      }
-
-      currentConv = nextQ;
-      convAnswered = false;
-      const tokens = tokenizeSentence(currentConv.en);
-      document.getElementById("convPatternTag").textContent = PATTERN_NAMES[currentConv.pattern] || "会話";
-      const modeTag = document.getElementById("convModeTag");
-      if (currentConv.isDynamic) {
-        modeTag.textContent = `単語連動 (Rank ${currentConv.targetVocab.rank})`;
-        modeTag.className = "tag accent";
-      } else {
-        modeTag.textContent = "定番フレーズ";
-        modeTag.className = "tag warn";
-      }
-      document.getElementById("convWordCountTag").textContent = `${tokens.length}語`;
-      document.getElementById("convJaPrompt").textContent = currentConv.ja;
-
-      document.getElementById("convFeedback").className = "feedback-box";
-      document.getElementById("lv1Area").style.display = convLevel === 1 ? "block" : "none";
-      document.getElementById("lv2Area").style.display = convLevel === 2 ? "block" : "none";
-      document.getElementById("lv3Area").style.display = convLevel === 3 ? "block" : "none";
-
-      if (convLevel === 1) setupLv1(tokens);
-      if (convLevel === 2) setupLv2(tokens);
-      if (convLevel === 3) setupLv3();
-    }
-
-    function setupLv1(tokens) {
-      const targetBlanks = (currentConv.blanks && currentConv.blanks.length > 0) ? currentConv.blanks.slice(0, 2) : [];
-      lv1BlankIndices = [];
-      targetBlanks.forEach(bWord => {
-        const idx = tokens.findIndex((t, i) => t.clean.toLowerCase() === bWord.toLowerCase() && !lv1BlankIndices.includes(i));
-        if (idx !== -1) lv1BlankIndices.push(idx);
-      });
-      if (lv1BlankIndices.length === 0) {
-        const longIdx = tokens.findIndex(t => t.clean.length >= 4);
-        lv1BlankIndices.push(longIdx !== -1 ? longIdx : Math.min(1, tokens.length - 1));
-      }
-      lv1BlankIndices.sort((a, b) => a - b);
-
-      lv1Tokens = tokens.map((t, i) => ({ ...t, isBlank: lv1BlankIndices.includes(i), blankOrder: lv1BlankIndices.indexOf(i) }));
-      lv1Answers = new Array(lv1BlankIndices.length).fill(null);
-      lv1ActiveSlot = 0;
-
-      const correctWords = lv1BlankIndices.map(i => tokens[i].clean);
-      const
+          <div id="manageListContainer">
