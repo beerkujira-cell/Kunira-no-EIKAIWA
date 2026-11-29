@@ -79,11 +79,10 @@ nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-templat
 </header>
 
 <main>
-<!-- HOME -->
 <section id="v-home" class="view active scroll-ok">
   <div class="hgrid">
-    <div class="mcard conv" onclick="go('conv')"><span style="font-size:2rem">🗣️</span><h2>英会話練習</h2><p id="hConvCnt">読み込み中...</p></div>
-    <div class="mcard voc" onclick="go('vocab')"><span style="font-size:2rem">📘</span><h2>英単語練習</h2><p id="hVocCnt">読み込み中...</p></div>
+    <div class="mcard conv" onclick="go('conv')"><span style="font-size:2rem">🗣️</span><h2>英会話練習</h2><p id="hConvCnt">8問</p></div>
+    <div class="mcard voc" onclick="go('vocab')"><span style="font-size:2rem">📘</span><h2>英単語練習</h2><p id="hVocCnt">14語</p></div>
   </div>
   <div class="card">
     <div style="font-size:.86rem;font-weight:700;color:var(--m);margin-bottom:6px">📌 基本の5パターン</div>
@@ -97,7 +96,6 @@ nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-templat
   </div>
 </section>
 
-<!-- CONV -->
 <section id="v-conv" class="view">
   <div class="lvbar">
     <button class="lvbtn active" onclick="setLv(1)">Lv.1 穴埋め5択</button>
@@ -107,7 +105,7 @@ nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-templat
   <div class="qbox">
     <div class="qtop">
       <div class="qmeta"><span class="tag" id="cPatTag">パターン1</span><span id="cCntTag">5語</span></div>
-      <div class="ja" id="cJa">読み込み中...</div>
+      <div class="ja" id="cJa">問題を読み込み中...</div>
     </div>
     <div class="qmid">
       <div id="mLv1" style="display:none"><div class="sbox" id="lv1Box"></div></div>
@@ -137,7 +135,6 @@ nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-templat
   </div>
 </section>
 
-<!-- VOCAB -->
 <section id="v-vocab" class="view">
   <div class="lvbar" style="grid-template-columns:1fr 1fr">
     <button class="lvbtn active" id="vTabQ" style="background:var(--a);border-color:var(--a);color:#fff" onclick="setVMode('q')">📝 4択クイズ</button>
@@ -169,14 +166,13 @@ nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-templat
   </div>
 </section>
 
-<!-- MANAGE / EXCEL -->
 <section id="v-manage" class="view scroll-ok">
   <div class="card" style="background:linear-gradient(135deg,#eff6ff,#f0fdfa);border-color:#bfdbfe">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <strong style="font-size:.88rem" id="xlTitle">📊 Excel (data.xlsx) 確認中...</strong>
       <button class="btn btn-p btn-sm" onclick="loadExcel()">再読込</button>
     </div>
-    <div style="font-size:.78rem;color:var(--m);margin-top:4px" id="xlSub">GitHub内の data.xlsx を探しています。</div>
+    <div style="font-size:.78rem;color:var(--m);margin-top:4px" id="xlSub">GitHub内の data.xlsx を確認しています。</div>
   </div>
   <div class="card">
     <div style="font-size:.9rem;font-weight:700;margin-bottom:6px">📥 Excelひな形の作成</div>
@@ -264,7 +260,7 @@ const DEF_C=[
   {id:8,pattern:5,ja:"私は、私たちが解決できたのは協力したからだと思います。",en:"I think we solved it because we cooperated.",blanks:["solved","cooperated"]}
 ];
 const PN={1:"1.私はAします",2:"2.AはBしました",3:"3.AがBしたのでCに",4:"4.AがBしたのはCだから",5:"5.私はAがBしたのはC"};
-const LKEY="sakutto_local_c_v1",MKEY="sakutto_miss_v3";
+const LKEY="sakutto_local_c_v1",MKEY="sakutto_miss_v3",CKEY="kujira_xl_cache_v1";
 
 let excelV=[...DEF_V],excelC=[...DEF_C],localC=loadLC(),missed=new Set(JSON.parse(localStorage.getItem(MKEY)||"[]"));
 let streak=0,lv=1,curC=null,cAns=false,l1T=[],l1I=[],l1A=[],l1S=0,l1U=[],l2C=[],l2B=[],l2S=[],rec=null,lis=false;
@@ -272,6 +268,18 @@ let curV=null,vAns=false;
 const $=id=>document.getElementById(id);
 
 function loadLC(){try{return JSON.parse(localStorage.getItem(LKEY)||"[]");}catch{return[];}}
+function loadCache(){
+  try{
+    const raw=localStorage.getItem(CKEY);
+    if(raw){const d=JSON.parse(raw);if(d.c&&d.c.length)excelC=d.c;if(d.v&&d.v.length)excelV=d.v;}
+  }catch{}
+  updCounts();
+}
+function updCounts(){
+  $("hConvCnt").textContent=allC().length+"問";
+  $("hVocCnt").textContent=excelV.length+"語";
+  rndMList();
+}
 function allC(){return [...localC,...excelC];}
 function go(v){
   document.querySelectorAll(".view").forEach(e=>e.classList.remove("active"));
@@ -293,9 +301,12 @@ function norm(s){return s.toLowerCase().replace(/[.,!?"]/g,"").replace(/’/g,"'
 async function loadExcel(){
   $("xlTitle").textContent="⏳ data.xlsx 読み込み中...";
   try{
-    if(typeof XLSX==="undefined")throw new Error("XLSX未読込");
-    const res=await fetch("./data.xlsx?t="+Date.now());
-    if(!res.ok)throw new Error("未配置");
+    if(typeof XLSX==="undefined")throw new Error("Excel機能準備中");
+    const ctrl=new AbortController();
+    const tid=setTimeout(()=>ctrl.abort(),12000);
+    const res=await fetch("./data.xlsx?t="+Date.now(),{signal:ctrl.signal});
+    clearTimeout(tid);
+    if(!res.ok)throw new Error("data.xlsx未配置");
     const buf=await res.arrayBuffer();
     const wb=XLSX.read(buf,{type:"array"});
     let newC=[],newV=[];
@@ -323,15 +334,14 @@ async function loadExcel(){
     }
     if(newC.length)excelC=newC;
     if(newV.length)excelV=newV;
+    try{localStorage.setItem(CKEY,JSON.stringify({c:excelC,v:excelV}));}catch{}
     $("xlTitle").textContent="✅ data.xlsx を読み込みました！";
     $("xlSub").textContent=`会話 ${excelC.length}問 / 単語 ${excelV.length}語 を使用中`;
   }catch(e){
-    $("xlTitle").textContent="ℹ️ サンプルデータで動作中";
-    $("xlSub").textContent="GitHubに data.xlsx を置くと自動で切り替わります。";
+    $("xlTitle").textContent="ℹ️ キャッシュ/サンプルで動作中";
+    $("xlSub").textContent="data.xlsx の確認に失敗しました（"+e.message+"）";
   }
-  $("hConvCnt").textContent=allC().length+"問";
-  $("hVocCnt").textContent=excelV.length+"語";
-  rndMList();
+  updCounts();
 }
 
 function dlTemplate(){
@@ -345,7 +355,7 @@ function dlTemplate(){
 }
 
 function getDummies(n,ex){
-  const pool=[...excelV.map(v=>v.word),"accept","ignore","trust","avoid","improve","refuse","achieve","cancel","prepare","regret","solve","important","difficult"];
+  const pool=[...excelV.slice(0,80).map(v=>v.word),"accept","ignore","trust","avoid","improve","refuse","achieve","cancel","prepare","regret","solve","important","difficult"];
   const d=[];
   for(const w of shuf(pool)){if(d.length>=n)break;if(!ex.has(w.toLowerCase())){d.push(w);ex.add(w.toLowerCase());}}
   return d;
@@ -440,4 +450,41 @@ function nextVQ(){
   shuf([curV,...oth]).forEach(o=>{const b=document.createElement("button");b.className="cbtn";b.textContent=o.meaning;b.onclick=()=>chkV(o);ce.appendChild(b);});
 }
 function chkV(sel){
-  if(vAns)return;vAns=true;const ok=sel.word===c
+  if(vAns)return;vAns=true;const ok=sel.word===curV.word;
+  if(ok)missed.delete(curV.word);else missed.add(curV.word);
+  localStorage.setItem(MKEY,JSON.stringify([...missed]));updS(ok);
+  $("vCh").style.display="none";
+  $("vFb").className="fb show "+(ok?"ok":"ng");
+  $("vFbT").textContent=ok?"🎉 正解！":"❌ 不正解…";
+  $("vMeanBox").textContent="意味："+curV.meaning;
+  $("vExBox").textContent=curV.ex?"例文: "+curV.ex:"";
+  spk(curV.word);
+}
+function rndVList(){
+  const q=$("vSrch").value.trim().toLowerCase(),c=$("vLCont");c.innerHTML="";
+  excelV.filter(v=>!q||v.word.toLowerCase().includes(q)||v.meaning.toLowerCase().includes(q)).slice(0,120).forEach(v=>{
+    const d=document.createElement("div");d.className="vitem";
+    const left=document.createElement("div");
+    left.innerHTML=`<strong>${v.word}</strong> <span class="tag">${v.pos||""} R${v.rank||1}</span><div style="font-size:.84rem">${v.meaning}</div>`;
+    const btn=document.createElement("button");btn.className="spk";btn.textContent="🔊";btn.onclick=()=>spk(v.word);
+    d.appendChild(left);d.appendChild(btn);c.appendChild(d);
+  });
+}
+
+function addConv(){
+  const p=Number($("aPat").value),j=$("aJa").value.trim(),e=$("aEn").value.trim(),b=$("aBl").value.trim().split(/[\s,]+/).filter(Boolean);
+  if(!j||!e){alert("日本語と英語を入力してください。");return;}
+  localC.unshift({id:"loc_"+Date.now(),pattern:p,ja:j,en:e,blanks:b});localStorage.setItem(LKEY,JSON.stringify(localC));
+  $("aJa").value="";$("aEn").value="";$("aBl").value="";updCounts();alert("仮追加しました！");
+}
+function clearLocalC(){if(confirm("スマホ内の仮追加データを消しますか？")){localC=[];localStorage.removeItem(LKEY);updCounts();}}
+function rndMList(){
+  const l=allC();$("totC").textContent=l.length;const c=$("mList");c.innerHTML="";
+  l.forEach(x=>{const d=document.createElement("div");d.className="mitem";d.innerHTML=`<div style="flex:1"><span class="tag">${PN[x.pattern]||"会話"}</span><div style="font-size:.84rem;font-weight:700;margin-top:2px">${x.ja}</div><div style="font-size:.8rem;color:var(--pd)">${x.en}</div></div>`;c.appendChild(d);});
+}
+
+loadCache();
+loadExcel();
+</script>
+</body>
+</html>
