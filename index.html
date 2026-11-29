@@ -24,15 +24,13 @@ main{flex:1;min-height:0;position:relative;overflow:hidden}
 .btn:active{transform:scale(.98)}.btn:disabled{opacity:.4}
 .btn-p{background:var(--p);color:#fff}.btn-a{background:var(--a);color:#fff}.btn-o{background:#fff;color:var(--t);border:1.5px solid var(--b)}.btn-d{background:var(--db);color:var(--d)}
 .btn-sm{padding:7px 10px;font-size:.8rem;width:auto;border-radius:9px}
-/* Home */
 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.mcard{background:var(--c);border:1.5px solid var(--b);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer}
+.mcard{background:var(--c);border:1.5px solid var(--b);border-radius:14px;padding:18px 8px;text-align:center;cursor:pointer}
 .mcard.conv{border-color:#bfdbfe;background:linear-gradient(180deg,#eff6ff,#fff)}.mcard.voc{border-color:#99f6e4;background:linear-gradient(180deg,#f0fdfa,#fff)}
-.mcard h2{margin:4px 0 2px;font-size:.98rem}.mcard p{margin:0;font-size:.73rem;color:var(--m)}
-.plist{list-style:none;padding:0;margin:0;font-size:.8rem}
-.plist li{padding:5px 0;border-bottom:1px dashed var(--b);display:flex;gap:7px;align-items:center}.plist li:last-child{border:none}
-.pnum{background:var(--pl);color:var(--p);font-weight:700;font-size:.7rem;width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-/* Fixed Quiz Layout */
+.mcard h2{margin:6px 0 2px;font-size:1rem}.mcard p{margin:0;font-size:.76rem;color:var(--m)}
+.plist{list-style:none;padding:0;margin:0;font-size:.82rem}
+.plist li{padding:7px 0;border-bottom:1px dashed var(--b);display:flex;gap:8px;align-items:center}.plist li:last-child{border:none}
+.pnum{background:var(--pl);color:var(--p);font-weight:700;font-size:.72rem;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .lvbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;flex-shrink:0}
 .lvbtn{padding:6px 4px;border-radius:9px;border:1.5px solid var(--b);background:#fff;font-size:.78rem;font-weight:700;color:var(--m);cursor:pointer}
 .lvbtn.active{background:var(--p);border-color:var(--p);color:#fff}
@@ -59,15 +57,12 @@ textarea,input[type=text],select{width:100%;padding:9px 10px;border-radius:10px;
 .fb.ok{background:var(--sb);border:1px solid #86efac;color:#14532d}.fb.ng{background:var(--db);border:1px solid #fca5a5;color:#7f1d1d}
 .fb-ans{font-size:.98rem;font-weight:700;margin:4px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .spk{background:var(--pl);color:var(--p);border:none;border-radius:9px;padding:7px 10px;font-size:.84rem;font-weight:700;cursor:pointer;flex-shrink:0}
-/* Vocab List & Manage */
 .vitem{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b);gap:8px}
 .mitem{padding:8px 0;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .fg{margin-bottom:9px}.fg label{display:block;font-size:.8rem;font-weight:700;margin-bottom:3px}
-/* Modal */
 .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
 .modal-bg.show{display:flex}
 .modal{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:420px;box-shadow:0 10px 25px rgba(0,0,0,.2)}
-/* Bottom Nav */
 nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-template-columns:repeat(4,1fr);flex-shrink:0;padding-bottom:env(safe-area-inset-bottom)}
 .nbtn{background:none;border:none;padding:7px 4px;font-size:.7rem;font-weight:600;color:var(--m);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
 .nbtn span.i{font-size:1.15rem}.nbtn.active{color:var(--p)}
@@ -84,21 +79,14 @@ nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-templat
 </header>
 
 <main>
-<!-- HOME -->
+<!-- HOME (スッキリ固定画面) -->
 <section id="v-home" class="view active scroll-ok">
-  <div class="card" style="background:linear-gradient(135deg,#eff6ff,#f0fdfa);border-color:#bfdbfe">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <strong style="font-size:.88rem" id="xlTitle">📊 Excel (data.xlsx) 確認中...</strong>
-      <button class="btn btn-p btn-sm" onclick="loadExcel()">再読込</button>
-    </div>
-    <div style="font-size:.78rem;color:var(--m);margin-top:4px" id="xlSub">GitHub内の data.xlsx を探しています。</div>
-  </div>
   <div class="hgrid">
-    <div class="mcard conv" onclick="go('conv')"><span style="font-size:1.8rem">🗣️</span><h2>英会話練習</h2><p id="hConvCnt">0問</p></div>
-    <div class="mcard voc" onclick="go('vocab')"><span style="font-size:1.8rem">📘</span><h2>英単語練習</h2><p id="hVocCnt">0語</p></div>
+    <div class="mcard conv" onclick="go('conv')"><span style="font-size:2rem">🗣️</span><h2>英会話練習</h2><p id="hConvCnt">読み込み中...</p></div>
+    <div class="mcard voc" onclick="go('vocab')"><span style="font-size:2rem">📘</span><h2>英単語練習</h2><p id="hVocCnt">読み込み中...</p></div>
   </div>
   <div class="card">
-    <div style="font-size:.84rem;font-weight:700;color:var(--m);margin-bottom:6px">📌 基本の5パターン</div>
+    <div style="font-size:.86rem;font-weight:700;color:var(--m);margin-bottom:6px">📌 基本の5パターン</div>
     <ul class="plist">
       <li><span class="pnum">1</span><span>私はAします・しません</span></li>
       <li><span class="pnum">2</span><span>AはBしました・しませんでした</span></li>
@@ -109,7 +97,7 @@ nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-templat
   </div>
 </section>
 
-<!-- CONV (スクロールゼロ固定画面) -->
+<!-- CONV -->
 <section id="v-conv" class="view">
   <div class="lvbar">
     <button class="lvbtn active" onclick="setLv(1)">Lv.1 穴埋め5択</button>
@@ -149,7 +137,7 @@ nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-templat
   </div>
 </section>
 
-<!-- VOCAB (スクロールゼロ固定画面 + 一覧切替) -->
+<!-- VOCAB -->
 <section id="v-vocab" class="view">
   <div class="lvbar" style="grid-template-columns:1fr 1fr">
     <button class="lvbtn active" id="vTabQ" style="background:var(--a);border-color:var(--a);color:#fff" onclick="setVMode('q')">📝 4択クイズ</button>
@@ -180,15 +168,19 @@ nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-templat
   </div>
 </section>
 
-<!-- MANAGE / EXCEL -->
+<!-- MANAGE / EXCEL (Excel関連の表示はすべてここに集約) -->
 <section id="v-manage" class="view scroll-ok">
-  <div class="card">
-    <div style="font-size:.9rem;font-weight:700;margin-bottom:6px">📊 GitHub用 Excelファイル管理</div>
-    <p style="font-size:.78rem;color:var(--m);margin:0 0 10px">ひな形（<code>data.xlsx</code>）をダウンロードしてExcelで編集し、GitHubの同じ場所にアップロードしてください。</p>
-    <div style="display:flex;gap:8px">
-      <button class="btn btn-a btn-sm" style="flex:1" onclick="dlTemplate()">📥 Excelひな形を保存</button>
-      <button class="btn btn-o btn-sm" onclick="loadExcel()">🔄 再読込</button>
+  <div class="card" style="background:linear-gradient(135deg,#eff6ff,#f0fdfa);border-color:#bfdbfe">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <strong style="font-size:.88rem" id="xlTitle">📊 Excel (data.xlsx) 確認中...</strong>
+      <button class="btn btn-p btn-sm" onclick="loadExcel()">再読込</button>
     </div>
+    <div style="font-size:.78rem;color:var(--m);margin-top:4px" id="xlSub">GitHub内の data.xlsx を探しています。</div>
+  </div>
+  <div class="card">
+    <div style="font-size:.9rem;font-weight:700;margin-bottom:6px">📥 Excelひな形の作成</div>
+    <p style="font-size:.78rem;color:var(--m);margin:0 0 10px">ひな形（<code>data.xlsx</code>）を保存して編集し、GitHubにアップロードしてください。</p>
+    <button class="btn btn-a btn-sm" style="width:100%" onclick="dlTemplate()">📥 Excelひな形 (data.xlsx) を保存</button>
   </div>
   <div class="card">
     <div style="font-size:.9rem;font-weight:700;margin-bottom:8px">➕ アプリ上で仮追加（スマホ内保存）</div>
@@ -216,7 +208,6 @@ nav.bnav{background:#fff;border-top:1px solid var(--b);display:grid;grid-templat
 </nav>
 </div>
 
-<!-- 設定モーダル -->
 <div class="modal-bg" id="setModal" onclick="if(event.target===this)closeSet()">
   <div class="modal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -430,7 +421,6 @@ function showCFb(ok){
   $("cAnsEn").textContent=curC.en;spk(curC.en);
 }
 
-// Vocab
 function setVMode(m){
   $("vTabQ").style.cssText=m==="q"?"background:var(--a);border-color:var(--a);color:#fff":"";
   $("vTabL").style.cssText=m==="l"?"background:var(--a);border-color:var(--a);color:#fff":"";
@@ -465,12 +455,11 @@ function rndVList(){
   });
 }
 
-// Manage
 function addConv(){
   const p=Number($("aPat").value),j=$("aJa").value.trim(),e=$("aEn").value.trim(),b=$("aBl").value.trim().split(/[\s,]+/).filter(Boolean);
   if(!j||!e){alert("日本語と英語を入力してください。");return;}
   localC.unshift({id:"loc_"+Date.now(),pattern:p,ja:j,en:e,blanks:b});localStorage.setItem(LKEY,JSON.stringify(localC));
-  $("aJa").value="";$("aEn").value="";$("aBl").value="";$("hConvCnt").textContent=allC().length+"問";rndMList();alert("仮追加しました！（Excelに足す場合はひな形を保存してください）");
+  $("aJa").value="";$("aEn").value="";$("aBl").value="";$("hConvCnt").textContent=allC().length+"問";rndMList();alert("仮追加しました！");
 }
 function clearLocalC(){if(confirm("スマホ内の仮追加データを消しますか？")){localC=[];localStorage.removeItem(LKEY);rndMList();}}
 function rndMList(){
